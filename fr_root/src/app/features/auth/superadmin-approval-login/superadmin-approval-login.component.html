@@ -1,0 +1,92 @@
+<div class="login-container">
+  <div class="login-card">
+    <!-- Header -->
+    <div class="header">
+      <div class="icon">👑</div>
+      <h1>Aprobación de Administrador</h1>
+      <p class="subtitle">
+        Inicia sesión como superadmin para
+        {{ action === 'approve' ? 'aprobar' : 'rechazar' }} la solicitud
+      </p>
+    </div>
+
+    <!-- Alert si hay error -->
+    <div *ngIf="error" class="alert alert-error">
+      <span class="alert-icon">⚠️</span>
+      <span>{{ error }}</span>
+    </div>
+
+    <!-- Info de la acción -->
+    <div class="action-info">
+      <div
+        class="action-badge"
+        [class.approve]="action === 'approve'"
+        [class.reject]="action === 'reject'"
+      >
+        <span *ngIf="action === 'approve'">✅ Aprobar Solicitud</span>
+        <span *ngIf="action === 'reject'">❌ Rechazar Solicitud</span>
+      </div>
+    </div>
+
+    <!-- Formulario de Login -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <!-- Email -->
+      <div class="form-group">
+        <label for="username">
+          <span class="label-icon">📧</span>
+          Email de Superadmin
+        </label>
+        <input
+          type="email"
+          id="username"
+          formControlName="username"
+          placeholder="tu-email@ejemplo.com"
+          [class.invalid]="submitted && f['username'].errors"
+        />
+        <div *ngIf="submitted && f['username'].errors" class="error-message">
+          El email es requerido
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">
+          <span class="label-icon">🔒</span>
+          Contraseña
+        </label>
+        <div class="password-input">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            id="password"
+            formControlName="password"
+            placeholder="••••••••"
+            [class.invalid]="submitted && f['password'].errors"
+          />
+          <button type="button" class="toggle-password" (click)="togglePassword()">
+            {{ showPassword ? '👁️' : '👁️‍🗨️' }}
+          </button>
+        </div>
+        <div *ngIf="submitted && f['password'].errors" class="error-message">
+          La contraseña es requerida
+        </div>
+      </div>
+
+      <!-- Botones -->
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="loading">
+          <span *ngIf="!loading">Iniciar Sesión</span>
+          <span *ngIf="loading">Cargando...</span>
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="goBack()" [disabled]="loading">
+          Cancelar
+        </button>
+      </div>
+    </form>
+
+    <!-- Footer info -->
+    <div class="footer-info">
+      <p>🔐 Acceso exclusivo para superadministradores</p>
+      <p class="small-text">Esta acción requiere permisos especiales</p>
+    </div>
+  </div>
+</div>

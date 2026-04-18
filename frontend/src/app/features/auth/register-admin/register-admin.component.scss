@@ -1,0 +1,327 @@
+// Usar estilos compartidos del login
+@use '../login/login.component.scss';
+
+// Estilos específicos para el modal de verificación
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(138, 43, 226, 0.3);
+  border-radius: 24px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(138, 43, 226, 0.5);
+  animation: slideUp 0.3s ease;
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    .modal-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #8a2be2, #da70d6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 2rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      padding: 0;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        color: #da70d6;
+        transform: rotate(90deg);
+      }
+    }
+  }
+
+  .modal-body {
+    .modal-description {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 0.5rem;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .modal-email {
+      color: #da70d6;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .verification-code-input {
+      margin-bottom: 1.5rem;
+
+      .code-input {
+        width: 100%;
+        padding: 1.2rem;
+        font-size: 2rem;
+        text-align: center;
+        letter-spacing: 0.5rem;
+        background: rgba(138, 43, 226, 0.1);
+        border: 2px solid rgba(138, 43, 226, 0.3);
+        border-radius: 12px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s;
+
+        &:focus {
+          outline: none;
+          border-color: #8a2be2;
+          box-shadow: 0 0 20px rgba(138, 43, 226, 0.4);
+        }
+
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.3);
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+    }
+
+    .modal-info {
+      background: rgba(138, 43, 226, 0.1);
+      border: 1px solid rgba(138, 43, 226, 0.3);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+
+      p {
+        color: rgba(255, 255, 255, 0.8);
+        text-align: center;
+        font-size: 0.95rem;
+        margin: 0;
+
+        i {
+          color: #da70d6;
+          margin-right: 0.5rem;
+        }
+
+        strong {
+          color: white;
+        }
+      }
+    }
+
+    .alert-danger-modal {
+      background: rgba(255, 0, 0, 0.1);
+      border: 1px solid rgba(255, 0, 0, 0.3);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      color: #ff6b6b;
+      font-weight: 500;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+
+      .btn {
+        flex: 1;
+        padding: 1rem;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .btn-verify {
+        background: linear-gradient(135deg, #8a2be2, #da70d6);
+        color: white;
+
+        &:hover:not(:disabled) {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 30px rgba(138, 43, 226, 0.5);
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+      }
+
+      .btn-cancel {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.15);
+        }
+      }
+
+      .btn-full {
+        flex: 1;
+      }
+    }
+  }
+
+  // Estilos para el estado de éxito
+  .success-body {
+    text-align: center;
+    padding: 2rem 1rem;
+
+    .success-icon {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      animation: scaleIn 0.5s ease;
+    }
+
+    .success-title {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .success-message {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .success-info-box {
+      background: linear-gradient(135deg, rgba(138, 43, 226, 0.1), rgba(218, 112, 214, 0.1));
+      border: 2px solid rgba(138, 43, 226, 0.3);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+
+      .info-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        filter: drop-shadow(0 4px 15px rgba(255, 215, 0, 0.6));
+      }
+
+      .info-text {
+        color: #da70d6;
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+
+      .info-subtext {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin: 0;
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// Responsive
+@media (max-width: 600px) {
+  .modal-content {
+    width: 95%;
+    padding: 1.5rem;
+
+    .modal-header {
+      .modal-title {
+        font-size: 1.4rem;
+      }
+    }
+
+    .modal-body {
+      .verification-code-input {
+        .code-input {
+          font-size: 1.5rem;
+          letter-spacing: 0.3rem;
+        }
+      }
+
+      .success-body {
+        padding: 1rem 0.5rem;
+
+        .success-icon {
+          font-size: 3.5rem;
+        }
+
+        .success-title {
+          font-size: 1.5rem;
+        }
+
+        .success-message {
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+}

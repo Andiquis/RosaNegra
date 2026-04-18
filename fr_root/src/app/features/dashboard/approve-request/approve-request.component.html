@@ -1,0 +1,195 @@
+<div class="approve-container">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Cargando información de la solicitud...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="!loading && error" class="error-state">
+    <div class="error-icon">
+      <i class="fa-solid fa-circle-exclamation"></i>
+    </div>
+    <h2>Error</h2>
+    <p class="error-message">{{ error }}</p>
+    <button class="btn btn-secondary" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left"></i>
+      Volver al Dashboard
+    </button>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="showSuccessMessage" class="success-overlay">
+    <div class="success-card">
+      <div class="success-icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h2>¡Operación Exitosa!</h2>
+      <p class="success-message">{{ successMessage }}</p>
+      <div class="redirect-info">
+        <div class="spinner-small"></div>
+        <span>Redirigiendo al dashboard...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Request Info -->
+  <div *ngIf="!loading && !error && requestInfo && !showSuccessMessage" class="request-content">
+    <div class="page-header">
+      <button class="back-button" (click)="goBack()">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <div class="header-text">
+        <div class="icon-wrapper">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div>
+          <h1>Solicitud de Administrador</h1>
+          <p class="subtitle">Revisa la información y toma una decisión</p>
+        </div>
+      </div>
+      <span
+        class="status-badge"
+        [class.badge-pending]="requestInfo.estado === 'pendiente'"
+        [class.badge-approved]="requestInfo.estado === 'aprobado'"
+        [class.badge-rejected]="requestInfo.estado === 'rechazado'"
+      >
+        <i
+          class="fa-solid"
+          [class.fa-clock]="requestInfo.estado === 'pendiente'"
+          [class.fa-check]="requestInfo.estado === 'aprobado'"
+          [class.fa-xmark]="requestInfo.estado === 'rechazado'"
+        ></i>
+        {{ requestInfo.estado.toUpperCase() }}
+      </span>
+    </div>
+
+    <div class="info-card">
+      <div class="card-header">
+        <i class="fa-solid fa-user"></i>
+        <h2>Información del Solicitante</h2>
+      </div>
+
+      <div class="user-details">
+        <div class="detail-group">
+          <div class="detail-item">
+            <span class="label">
+              <i class="fa-solid fa-user"></i>
+              Nombre:
+            </span>
+            <span class="value">{{ requestInfo.nombre }} {{ requestInfo.apellido }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">
+              <i class="fa-solid fa-envelope"></i>
+              Email:
+            </span>
+            <span class="value">{{ requestInfo.email }}</span>
+          </div>
+        </div>
+
+        <div class="detail-group">
+          <div class="detail-item">
+            <span class="label">
+              <i class="fa-solid fa-calendar"></i>
+              Fecha de Solicitud:
+            </span>
+            <span class="value">{{ requestInfo.fecha_solicitud | date : 'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">
+              <i class="fa-solid fa-network-wired"></i>
+              IP:
+            </span>
+            <span class="value">{{ requestInfo.ip }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div *ngIf="requestInfo.estado === 'pendiente'" class="action-buttons">
+      <button class="btn btn-approve" (click)="approveRequest()" [disabled]="processing">
+        <i class="fa-solid fa-check"></i>
+        <span *ngIf="!processing">Aprobar Solicitud</span>
+        <span *ngIf="processing">Procesando...</span>
+      </button>
+      <button class="btn btn-reject" (click)="openRejectModal()" [disabled]="processing">
+        <i class="fa-solid fa-xmark"></i>
+        Rechazar Solicitud
+      </button>
+    </div>
+
+    <div *ngIf="requestInfo.estado !== 'pendiente'" class="info-message">
+      <i class="fa-solid fa-info-circle"></i>
+      <p>Esta solicitud ya fue procesada y no puede ser modificada.</p>
+    </div>
+  </div>
+
+  <!-- Approve Confirmation Modal -->
+  <div *ngIf="showApproveModal" class="modal-overlay" (click)="cancelApprove()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-icon approve-icon">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h2>Aprobar Solicitud</h2>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">¿Estás seguro de que deseas aprobar esta solicitud?</p>
+        <div class="info-box" *ngIf="requestInfo">
+          <p>
+            <strong>{{ requestInfo.nombre }} {{ requestInfo.apellido }}</strong> obtendrá acceso
+            como administrador.
+          </p>
+          <p class="small-text">El usuario recibirá una notificación por email.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="cancelApprove()" [disabled]="processing">
+          Cancelar
+        </button>
+        <button class="btn btn-primary" (click)="confirmApprove()" [disabled]="processing">
+          <i class="fa-solid fa-check"></i>
+          <span *ngIf="!processing">Confirmar</span>
+          <span *ngIf="processing">Procesando...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reject Modal -->
+  <div *ngIf="showRejectModal" class="modal-overlay" (click)="closeRejectModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-icon reject-icon">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </div>
+        <h2>Rechazar Solicitud</h2>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">Por favor, indica el motivo del rechazo:</p>
+        <textarea
+          class="motivo-textarea"
+          [(ngModel)]="motivoRechazo"
+          placeholder="Escribe el motivo del rechazo..."
+          rows="4"
+        ></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeRejectModal()" [disabled]="processing">
+          Cancelar
+        </button>
+        <button
+          class="btn btn-danger"
+          (click)="rejectRequest()"
+          [disabled]="processing || !motivoRechazo.trim()"
+        >
+          <i class="fa-solid fa-xmark"></i>
+          <span *ngIf="!processing">Rechazar</span>
+          <span *ngIf="processing">Procesando...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

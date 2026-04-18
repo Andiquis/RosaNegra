@@ -1,0 +1,244 @@
+// Importar estilos del login que contienen los estilos del selector
+@use '../login/login.component.scss';
+
+// Estilos personalizados para el card de admin (tema tech azul/cyan)
+::ng-deep .user-type-card:has(.admin-icon) {
+  background: rgba(0, 212, 255, 0.08) !important;
+  border: 2px solid rgba(0, 212, 255, 0.4) !important;
+
+  &:hover {
+    border-color: rgba(0, 212, 255, 0.7) !important;
+    box-shadow: 0 20px 60px rgba(0, 212, 255, 0.5) !important;
+
+    &::before {
+      background: linear-gradient(
+        135deg,
+        rgba(0, 212, 255, 0.15),
+        rgba(13, 110, 253, 0.15)
+      ) !important;
+    }
+  }
+}
+
+// Estilos personalizados para el card de empresa
+::ng-deep .user-type-card:has(.company-icon) {
+  background: rgba(67, 206, 162, 0.08) !important;
+  border: 2px solid rgba(67, 206, 162, 0.4) !important;
+
+  &:hover {
+    border-color: rgba(67, 206, 162, 0.7) !important;
+    box-shadow: 0 20px 60px rgba(67, 206, 162, 0.5) !important;
+
+    &::before {
+      background: linear-gradient(
+        135deg,
+        rgba(67, 206, 162, 0.15),
+        rgba(24, 90, 157, 0.15)
+      ) !important;
+    }
+  }
+}
+
+// Ícono de admin con colores tech azul/cyan
+.admin-icon {
+  color: #00d4ff !important;
+  filter: none !important;
+}
+
+.admin-icon i {
+  background: linear-gradient(135deg, #00d4ff 0%, #0d6efd 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 212, 255, 0.5)) !important;
+  text-shadow: none !important;
+}
+
+::ng-deep .user-type-card .admin-icon,
+::ng-deep .user-type-card .admin-icon i.fa-user-tie {
+  background: linear-gradient(135deg, #00d4ff 0%, #0d6efd 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 212, 255, 0.5)) !important;
+  text-shadow: none !important;
+}
+
+// Ícono de empresa con colores verde
+.company-icon {
+  color: #43cea2 !important;
+  filter: none !important;
+}
+
+.company-icon i {
+  background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 2px 8px rgba(67, 206, 162, 0.3)) !important;
+  text-shadow: none !important;
+}
+
+::ng-deep .user-type-card .company-icon,
+::ng-deep .user-type-card .company-icon i.fa-building {
+  background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  filter: drop-shadow(0 2px 8px rgba(67, 206, 162, 0.3)) !important;
+  text-shadow: none !important;
+}
+
+// Orbs decorativos adicionales (estilo home)
+::ng-deep .gradient-orb-2 {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 107, 157, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(120px);
+  bottom: -150px;
+  left: -100px;
+  animation: float-orb 20s infinite ease-in-out 7s;
+  z-index: 0;
+  pointer-events: none;
+}
+
+::ng-deep .gradient-orb-3 {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(156, 39, 176, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(120px);
+  top: 50%;
+  left: 50%;
+  margin-top: -200px;
+  margin-left: -200px;
+  animation: float-orb-center 20s infinite ease-in-out 14s;
+  z-index: 0;
+  pointer-events: none;
+}
+
+// Animación de los orbs laterales
+@keyframes float-orb {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(30px, -30px);
+  }
+  66% {
+    transform: translate(-20px, 20px);
+  }
+}
+
+// Animación del orb central
+@keyframes float-orb-center {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(20px, 30px);
+  }
+  66% {
+    transform: translate(-30px, -20px);
+  }
+}
+
+// Líneas decorativas flotantes (estilo home)
+::ng-deep .lines-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+
+  .line {
+    position: absolute;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 107, 157, 0.4) 50%,
+      transparent 100%
+    );
+    height: 2px;
+    width: 250px;
+    animation: float-line 8s ease-in-out infinite;
+    opacity: 0;
+
+    &.line-1 {
+      left: -250px;
+      top: 8%;
+      animation-delay: 0s;
+      animation-duration: 10s;
+    }
+    &.line-2 {
+      left: -250px;
+      top: 15%;
+      animation-delay: 1.5s;
+      animation-duration: 12s;
+    }
+    &.line-3 {
+      left: -250px;
+      top: 22%;
+      animation-delay: 3s;
+      animation-duration: 9s;
+    }
+    &.line-4 {
+      left: -250px;
+      top: 30%;
+      animation-delay: 1s;
+      animation-duration: 11s;
+    }
+    &.line-5 {
+      left: -250px;
+      top: 45%;
+      animation-delay: 5s;
+      animation-duration: 10.5s;
+    }
+    &.line-6 {
+      left: -250px;
+      top: 52%;
+      animation-delay: 0.5s;
+      animation-duration: 13s;
+    }
+    &.line-7 {
+      left: -250px;
+      top: 70%;
+      animation-delay: 2.5s;
+      animation-duration: 11.5s;
+    }
+    &.line-8 {
+      left: -250px;
+      top: 85%;
+      animation-delay: 4s;
+      animation-duration: 9.5s;
+    }
+  }
+}
+
+@keyframes float-line {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  10% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(calc(100vw + 250px));
+  }
+}

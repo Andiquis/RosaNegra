@@ -1,0 +1,150 @@
+<div class="dashboard-container">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <h1>🌹 RosaNegra</h1>
+    </div>
+    <div class="navbar-menu">
+      <span class="user-badge">👤 Usuario</span>
+      <button class="btn-logout" (click)="logout()">Cerrar Sesión</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-content">
+    <!-- Confirmación de Login Exitoso -->
+    <div class="login-success-banner">
+      <div class="success-icon">✅</div>
+      <div class="success-content">
+        <h3>Sesión Iniciada Correctamente</h3>
+        <p>
+          Estás conectado como <strong>{{ currentUser?.username }}</strong>
+        </p>
+        <small>Última sesión: {{ getCurrentTime() }}</small>
+      </div>
+    </div>
+
+    <div class="welcome-card">
+      <h2>¡Bienvenido, {{ currentUser?.username }}! 🎉</h2>
+      <p class="subtitle">Has iniciado sesión exitosamente como usuario</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">📧</div>
+        <div class="info-content">
+          <h3>Email</h3>
+          <p>{{ currentUser?.email }}</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">🎭</div>
+        <div class="info-content">
+          <h3>Rol Activo</h3>
+          <p>{{ currentUser?.rol_activo }}</p>
+        </div>
+      </div>
+
+      <div
+        class="info-card"
+        *ngIf="currentUser && currentUser.roles && currentUser.roles.length > 0"
+      >
+        <div class="info-icon">👥</div>
+        <div class="info-content">
+          <h3>Roles Disponibles</h3>
+          <p>{{ currentUser.roles.join(', ') }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-section">
+      <h3>Funcionalidades Disponibles</h3>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎫</div>
+          <h4>Mis Reservas</h4>
+          <p>Ver y gestionar tus reservas</p>
+          <button class="btn-feature" disabled>Próximamente</button>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">👤</div>
+          <h4>Mi Perfil</h4>
+          <p>Actualizar información personal</p>
+          <button class="btn-feature" disabled>Próximamente</button>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <h4>Métodos de Pago</h4>
+          <p>Gestionar tarjetas y pagos</p>
+          <button class="btn-feature" disabled>Próximamente</button>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📋</div>
+          <h4>Historial</h4>
+          <p>Ver historial de actividades</p>
+          <button class="btn-feature" disabled>Próximamente</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Información de Sesión (Solo para verificación) -->
+    <div class="session-info">
+      <h3>📊 Información de Sesión (Debug)</h3>
+      <div class="session-details">
+        <div class="session-item">
+          <span class="label">✅ Estado de Autenticación:</span>
+          <span class="value" [style.color]="sessionInfo?.isAuthenticated ? '#10b981' : '#ef4444'">
+            {{ sessionInfo?.isAuthenticated ? 'Autenticado ✓' : 'No Autenticado ✗' }}
+          </span>
+        </div>
+        <div class="session-item">
+          <span class="label">🆔 ID de Usuario:</span>
+          <span class="value">{{ currentUser?.id || 'N/A' }}</span>
+        </div>
+        <div class="session-item">
+          <span class="label">📧 Email:</span>
+          <span class="value">{{ currentUser?.email || 'N/A' }}</span>
+        </div>
+        <div class="session-item">
+          <span class="label">👤 Nombre:</span>
+          <span class="value">{{ currentUser?.username || 'N/A' }}</span>
+        </div>
+        <div class="session-item">
+          <span class="label">🎭 Rol Activo:</span>
+          <span class="value">{{ currentUser?.rol_activo || 'No especificado' }}</span>
+        </div>
+        <div
+          class="session-item"
+          *ngIf="currentUser && currentUser.roles && currentUser.roles.length > 0"
+        >
+          <span class="label">👥 Todos los Roles:</span>
+          <span class="value">{{ currentUser.roles.join(', ') }}</span>
+        </div>
+        <div class="session-item">
+          <span class="label">🔑 Access Token:</span>
+          <span
+            class="value token-preview"
+            [style.color]="getAccessTokenPreview() !== 'No disponible' ? '#10b981' : '#ef4444'"
+          >
+            {{ getAccessTokenPreview() }}
+          </span>
+        </div>
+        <div class="session-item">
+          <span class="label">🔄 Refresh Token:</span>
+          <span
+            class="value token-preview"
+            [style.color]="getRefreshTokenPreview() !== 'No disponible' ? '#10b981' : '#ef4444'"
+          >
+            {{ getRefreshTokenPreview() }}
+          </span>
+        </div>
+        <div class="session-item">
+          <span class="label">⏰ Hora de Inicio:</span>
+          <span class="value">{{ getCurrentTime() }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

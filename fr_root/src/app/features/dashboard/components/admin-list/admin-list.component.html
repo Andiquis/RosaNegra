@@ -1,0 +1,461 @@
+<div class="admin-list-container">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Cargando administradores...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="error-state">
+    <i class="fas fa-exclamation-triangle"></i>
+    <p>{{ error }}</p>
+    <button class="retry-btn" (click)="loadAdmins()"><i class="fas fa-redo"></i> Reintentar</button>
+  </div>
+
+  <!-- Content (Stats, Filters, Table) -->
+  <div *ngIf="!loading && !error">
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-content">
+          <p class="stat-label">Total Administradores</p>
+          <p class="stat-value">{{ getTotalStats().total }}</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon warning">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-content">
+          <p class="stat-label">Solicitudes Pendientes</p>
+          <p class="stat-value">{{ getTotalStats().pending }}</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon success">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-content">
+          <p class="stat-label">Aprobadas</p>
+          <p class="stat-value">{{ getTotalStats().approved }}</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon danger">
+          <i class="fas fa-times-circle"></i>
+        </div>
+        <div class="stat-content">
+          <p class="stat-label">Rechazadas</p>
+          <p class="stat-value">{{ getTotalStats().rejected }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters & Search -->
+    <div class="controls-section">
+      <div class="filters">
+        <button
+          class="filter-btn"
+          [class.active]="filterStatus === 'all'"
+          (click)="setFilter('all')"
+        >
+          <i class="fas fa-list"></i> Todos
+        </button>
+        <button
+          class="filter-btn"
+          [class.active]="filterStatus === 'with-requests'"
+          (click)="setFilter('with-requests')"
+        >
+          <i class="fas fa-file-alt"></i> Con Solicitudes
+        </button>
+        <button
+          class="filter-btn"
+          [class.active]="filterStatus === 'pending'"
+          (click)="setFilter('pending')"
+        >
+          <i class="fas fa-hourglass-half"></i> Pendientes
+        </button>
+        <button
+          class="filter-btn"
+          [class.active]="filterStatus === 'approved'"
+          (click)="setFilter('approved')"
+        >
+          <i class="fas fa-check"></i> Aprobados
+        </button>
+        <button
+          class="filter-btn"
+          [class.active]="filterStatus === 'rejected'"
+          (click)="setFilter('rejected')"
+        >
+          <i class="fas fa-times"></i> Rechazados
+        </button>
+      </div>
+
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input
+          type="text"
+          placeholder="Buscar por nombre o email..."
+          [value]="searchTerm"
+          (input)="onSearchChange($event)"
+        />
+      </div>
+    </div>
+
+    <!-- Admins Table -->
+    <div class="table-container">
+      <table class="admins-table">
+        <thead>
+          <tr>
+            <th (click)="setSort('name')" class="sortable">
+              Administrador
+              <i
+                class="fas"
+                [class.fa-sort-up]="sortBy === 'name' && sortDirection === 'asc'"
+                [class.fa-sort-down]="sortBy === 'name' && sortDirection === 'desc'"
+                [class.fa-sort]="sortBy !== 'name'"
+              ></i>
+            </th>
+            <th>Estado</th>
+            <th (click)="setSort('requests')" class="sortable">
+              Solicitudes
+              <i
+                class="fas"
+                [class.fa-sort-up]="sortBy === 'requests' && sortDirection === 'asc'"
+                [class.fa-sort-down]="sortBy === 'requests' && sortDirection === 'desc'"
+                [class.fa-sort]="sortBy !== 'requests'"
+              ></i>
+            </th>
+            <th>Última Solicitud</th>
+            <th (click)="setSort('date')" class="sortable">
+              Último Login
+              <i
+                class="fas"
+                [class.fa-sort-up]="sortBy === 'date' && sortDirection === 'asc'"
+                [class.fa-sort-down]="sortBy === 'date' && sortDirection === 'desc'"
+                [class.fa-sort]="sortBy !== 'date'"
+              ></i>
+            </th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let admin of filteredAdmins" class="admin-row">
+            <td>
+              <div class="admin-info">
+                <div class="admin-avatar">
+                  {{ admin.nombre.charAt(0).toUpperCase() }}
+                </div>
+                <div class="admin-details">
+                  <p class="admin-name">{{ admin.nombre }}</p>
+                  <p class="admin-email">{{ admin.email }}</p>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="status-indicators">
+                <span
+                  class="status-badge"
+                  [class.active]="admin.activo"
+                  [class.inactive]="!admin.activo"
+                >
+                  <i class="fas fa-circle"></i>
+                  {{ admin.activo ? 'Activo' : 'Inactivo' }}
+                </span>
+                <span *ngIf="admin.emailVerificado" class="verified-badge" title="Email verificado">
+                  <i class="fas fa-check-circle"></i>
+                </span>
+              </div>
+            </td>
+            <td>
+              <div class="request-stats">
+                <span class="stat-chip total" *ngIf="admin.solicitudes.total > 0">
+                  <i class="fas fa-file-alt"></i> {{ admin.solicitudes.total }}
+                </span>
+                <span class="stat-chip pending" *ngIf="admin.solicitudes.pendientes > 0">
+                  <i class="fas fa-clock"></i> {{ admin.solicitudes.pendientes }}
+                </span>
+                <span class="stat-chip approved" *ngIf="admin.solicitudes.aprobadas > 0">
+                  <i class="fas fa-check"></i> {{ admin.solicitudes.aprobadas }}
+                </span>
+                <span class="stat-chip rejected" *ngIf="admin.solicitudes.rechazadas > 0">
+                  <i class="fas fa-times"></i> {{ admin.solicitudes.rechazadas }}
+                </span>
+                <span *ngIf="admin.solicitudes.total === 0" class="no-requests">
+                  Sin solicitudes
+                </span>
+              </div>
+            </td>
+            <td>
+              <div *ngIf="admin.solicitudes.ultima" class="last-request">
+                <span
+                  class="badge"
+                  [ngClass]="getStatusBadgeClass(admin.solicitudes.ultima.estado)"
+                >
+                  {{ getStatusText(admin.solicitudes.ultima.estado) }}
+                </span>
+                <span class="request-date">
+                  {{ formatDate(admin.solicitudes.ultima.fechaSolicitud) }}
+                </span>
+              </div>
+              <span *ngIf="!admin.solicitudes.ultima" class="no-data">N/A</span>
+            </td>
+            <td>
+              <span class="login-date">
+                {{ formatDate(admin.ultimoLogin) }}
+              </span>
+            </td>
+            <td>
+              <div class="action-buttons">
+                <button class="action-btn view" (click)="viewDetails(admin)" title="Ver detalles">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button
+                  *ngIf="admin.solicitudes.ultima?.estado === 'pendiente'"
+                  class="action-btn approve"
+                  (click)="quickApprove(admin)"
+                  title="Aprobar solicitud"
+                >
+                  <i class="fas fa-check"></i>
+                </button>
+                <button
+                  *ngIf="admin.solicitudes.ultima?.estado === 'pendiente'"
+                  class="action-btn reject"
+                  (click)="quickReject(admin)"
+                  title="Rechazar solicitud"
+                >
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Empty State -->
+      <div *ngIf="filteredAdmins.length === 0" class="empty-state">
+        <i class="fas fa-inbox"></i>
+        <p>No se encontraron administradores con los filtros aplicados</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Detalles -->
+<div *ngIf="showModal && selectedAdmin" class="modal-overlay" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>
+        <i class="fas fa-user-shield"></i>
+        Detalles del Administrador
+      </h3>
+      <button class="close-btn" (click)="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="admin-profile">
+        <div class="profile-avatar">
+          {{ selectedAdmin.nombre.charAt(0).toUpperCase() }}
+        </div>
+        <div class="profile-info">
+          <h4>{{ selectedAdmin.nombre }}</h4>
+          <p>{{ selectedAdmin.email }}</p>
+          <div class="profile-badges">
+            <span
+              class="badge"
+              [class.badge-success]="selectedAdmin.activo"
+              [class.badge-danger]="!selectedAdmin.activo"
+            >
+              {{ selectedAdmin.activo ? 'Activo' : 'Inactivo' }}
+            </span>
+            <span class="badge badge-info" *ngIf="selectedAdmin.emailVerificado">
+              Email Verificado
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h5><i class="fas fa-info-circle"></i> Información General</h5>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">Fecha de Creación:</span>
+            <span class="detail-value">{{ formatDate(selectedAdmin.fechaCreacion) }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Último Login:</span>
+            <span class="detail-value">{{ formatDate(selectedAdmin.ultimoLogin) }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Roles:</span>
+            <span class="detail-value">
+              <span *ngFor="let role of selectedAdmin.roles" class="role-chip">
+                {{ role }}
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h5><i class="fas fa-chart-bar"></i> Estadísticas de Solicitudes</h5>
+        <div class="stats-row">
+          <div class="stat-box">
+            <i class="fas fa-file-alt"></i>
+            <span class="stat-number">{{ selectedAdmin.solicitudes.total }}</span>
+            <span class="stat-text">Total</span>
+          </div>
+          <div class="stat-box warning">
+            <i class="fas fa-clock"></i>
+            <span class="stat-number">{{ selectedAdmin.solicitudes.pendientes }}</span>
+            <span class="stat-text">Pendientes</span>
+          </div>
+          <div class="stat-box success">
+            <i class="fas fa-check"></i>
+            <span class="stat-number">{{ selectedAdmin.solicitudes.aprobadas }}</span>
+            <span class="stat-text">Aprobadas</span>
+          </div>
+          <div class="stat-box danger">
+            <i class="fas fa-times"></i>
+            <span class="stat-number">{{ selectedAdmin.solicitudes.rechazadas }}</span>
+            <span class="stat-text">Rechazadas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section" *ngIf="selectedAdmin.solicitudes.ultima">
+        <h5><i class="fas fa-clock"></i> Última Solicitud</h5>
+        <div class="request-card">
+          <div class="request-header">
+            <span
+              class="badge"
+              [ngClass]="getStatusBadgeClass(selectedAdmin.solicitudes.ultima.estado)"
+            >
+              {{ getStatusText(selectedAdmin.solicitudes.ultima.estado) }}
+            </span>
+            <span class="request-id">#{{ selectedAdmin.solicitudes.ultima.id }}</span>
+          </div>
+          <div class="request-details">
+            <p>
+              <strong>Fecha de Solicitud:</strong>
+              {{ formatDate(selectedAdmin.solicitudes.ultima.fechaSolicitud) }}
+            </p>
+            <p *ngIf="selectedAdmin.solicitudes.ultima.fechaRespuesta">
+              <strong>Fecha de Respuesta:</strong>
+              {{ formatDate(selectedAdmin.solicitudes.ultima.fechaRespuesta) }}
+            </p>
+            <p *ngIf="selectedAdmin.solicitudes.ultima.motivoRechazo" class="rejection-reason">
+              <strong>Motivo de Rechazo:</strong>
+              {{ selectedAdmin.solicitudes.ultima.motivoRechazo }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="closeModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Confirmación de Aprobación -->
+<div *ngIf="showQuickApproveModal" class="modal-overlay" (click)="cancelQuickApprove()">
+  <div class="modal-content modal-confirm" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>
+        <i class="fas fa-check-circle"></i>
+        Confirmar Aprobación
+      </h3>
+      <button class="close-btn" (click)="cancelQuickApprove()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p class="confirm-text">
+        ¿Estás seguro de que deseas aprobar la solicitud de
+        <strong>{{ adminToProcess?.nombre }}</strong
+        >?
+      </p>
+      <p class="confirm-subtext">El usuario obtendrá acceso como administrador inmediatamente.</p>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="cancelQuickApprove()" [disabled]="processing">
+        Cancelar
+      </button>
+      <button class="btn btn-success" (click)="confirmQuickApprove()" [disabled]="processing">
+        <i class="fas fa-check"></i>
+        {{ processing ? 'Aprobando...' : 'Aprobar' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Rechazo con Motivo -->
+<div *ngIf="showQuickRejectModal" class="modal-overlay" (click)="cancelQuickReject()">
+  <div class="modal-content modal-reject" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>
+        <i class="fas fa-times-circle"></i>
+        Rechazar Solicitud
+      </h3>
+      <button class="close-btn" (click)="cancelQuickReject()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p class="reject-text">
+        Rechazar solicitud de <strong>{{ adminToProcess?.nombre }}</strong>
+      </p>
+      <div class="form-group">
+        <label for="motivoRechazo">
+          <i class="fas fa-comment-alt"></i>
+          Motivo del rechazo *
+        </label>
+        <textarea
+          id="motivoRechazo"
+          [(ngModel)]="motivoRechazo"
+          placeholder="Explica por qué se rechaza esta solicitud..."
+          rows="4"
+          [disabled]="processing"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="cancelQuickReject()" [disabled]="processing">
+        Cancelar
+      </button>
+      <button
+        class="btn btn-danger"
+        (click)="confirmQuickReject()"
+        [disabled]="processing || !motivoRechazo.trim()"
+      >
+        <i class="fas fa-times"></i>
+        {{ processing ? 'Rechazando...' : 'Rechazar' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Mensajes de éxito/error -->
+<div *ngIf="successMessage" class="toast toast-success">
+  <i class="fas fa-check-circle"></i>
+  {{ successMessage }}
+</div>
+
+<div *ngIf="errorMessage" class="toast toast-error">
+  <i class="fas fa-exclamation-circle"></i>
+  {{ errorMessage }}
+</div>

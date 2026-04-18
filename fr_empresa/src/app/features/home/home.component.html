@@ -1,0 +1,141 @@
+<!-- Hero Section -->
+<section class="hero-section" [class.hidden]="showFeatures">
+  <div class="hero-background">
+    <div class="grid-overlay"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+
+    <!-- Líneas decorativas flotantes -->
+    <div class="lines-container">
+      <div class="line line-1"></div>
+      <div class="line line-2"></div>
+      <div class="line line-3"></div>
+      <div class="line line-4"></div>
+      <div class="line line-5"></div>
+      <div class="line line-6"></div>
+      <div class="line line-7"></div>
+      <div class="line line-8"></div>
+    </div>
+  </div>
+
+  <div class="hero-container">
+    <div class="hero-badge animate-fade-in">
+      <span class="badge-icon"><i class="fa-solid fa-sparkles"></i></span>
+      <span class="badge-text">Control de Asistencia Profesional</span>
+    </div>
+
+    <div class="hero-content">
+      <div class="logo-wrapper animate-fade-in-delay-1">
+        <div class="rose-icon-wrapper">
+          <div class="rose-glow"></div>
+          <img
+            src="https://i.pinimg.com/1200x/8c/f5/ab/8cf5ab37d3ed04a5bdceae8aa8d967ea.jpg"
+            alt="XQ Asis Logo"
+            class="brand-logo-img"
+          />
+        </div>
+        <h1 class="brand-title">
+          <span class="brand-text">xQ</span>
+          <span class="brand-text brand-text-accent">Asis</span>
+        </h1>
+        <p class="brand-subtitle">for Rosa Negra</p>
+      </div>
+
+      <h2 class="hero-title animate-fade-in-delay-2">
+        Revoluciona la gestión de
+        <span class="highlight-text"> asistencia </span>
+        en tu restobar
+      </h2>
+
+      <p class="hero-description animate-fade-in-delay-3">
+        Plataforma inteligente diseñada para restobares modernos. Controla la asistencia de tu
+        equipo con precisión, elegancia y tecnología de vanguardia.
+      </p>
+
+      <div class="hero-actions animate-fade-in-delay-5">
+        <button class="btn btn-primary btn-large" routerLink="/prelogin">
+          <span class="btn-icon"><i class="fa-solid fa-rocket"></i></span>
+          <span class="btn-content">
+            <span class="btn-title">Comenzar Ahora</span>
+            <span class="btn-subtitle">Acceso instantáneo</span>
+          </span>
+          <span class="btn-shine"></span>
+        </button>
+
+        <button class="btn btn-secondary btn-large" (click)="toggleFeatures()">
+          <span class="btn-icon"><i class="fa-solid fa-chart-pie"></i></span>
+          <span class="btn-content">
+            <span class="btn-title">Ver Características</span>
+            <span class="btn-subtitle">Descubre más</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Full Page View -->
+@if (showFeatures) {
+<section class="features-full-page animate-fade-in">
+  <div class="features-background">
+    <div class="grid-overlay"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+  </div>
+
+  <div class="features-container">
+    <!-- Header with back button -->
+    <div class="features-header">
+      <button class="btn-back" (click)="toggleFeatures()">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Volver</span>
+      </button>
+      <h1 class="features-main-title">Características de {{ appName }}</h1>
+      <p class="features-main-subtitle">Todo lo que necesitas para gestionar tu equipo</p>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="features-content">
+      <div class="features-grid-full">
+        @for (feature of features; track feature.title) {
+        <div class="feature-card-full">
+          <div class="feature-icon-full">
+            <i [class]="feature.icon"></i>
+          </div>
+          <h3 class="feature-title-full">{{ feature.title }}</h3>
+          <p class="feature-description-full">{{ feature.description }}</p>
+        </div>
+        }
+      </div>
+
+      <!-- Stats Section -->
+      <div class="stats-section-full">
+        <h2 class="stats-title">Números que nos respaldan</h2>
+        <div class="stats-grid-full">
+          @for (stat of stats; track stat.label) {
+          <div class="stat-card-full">
+            <div class="stat-number-full">{{ stat.number }}</div>
+            <div class="stat-label-full">{{ stat.label }}</div>
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- CTA Section -->
+      <div class="features-cta">
+        <h2 class="cta-title">¿Listo para empezar?</h2>
+        <p class="cta-description">Únete a cientos de empresas que ya confían en nosotros</p>
+        <button class="btn btn-primary btn-large" routerLink="/prelogin">
+          <span class="btn-icon"><i class="fa-solid fa-rocket"></i></span>
+          <span class="btn-content">
+            <span class="btn-title">Comenzar Ahora</span>
+            <span class="btn-subtitle">Acceso instantáneo</span>
+          </span>
+          <span class="btn-shine"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+}

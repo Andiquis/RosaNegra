@@ -1,0 +1,64 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p *ngIf="currentUser">Bienvenido, {{ currentUser.username }}!</p>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-info">
+          <h3>Total Usuarios</h3>
+          <p class="stat-number">1,234</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-info">
+          <h3>Ingresos</h3>
+          <p class="stat-number">$45,678</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📈</div>
+        <div class="stat-info">
+          <h3>Ventas</h3>
+          <p class="stat-number">789</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-info">
+          <h3>Rating</h3>
+          <p class="stat-number">4.8/5</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-widgets">
+      <div class="widget">
+        <h2>Actividad Reciente</h2>
+        <ul class="activity-list">
+          <li>Usuario nuevo registrado hace 5 minutos</li>
+          <li>Nueva venta completada hace 15 minutos</li>
+          <li>Producto actualizado hace 1 hora</li>
+          <li>Reporte generado hace 2 horas</li>
+        </ul>
+      </div>
+
+      <div class="widget">
+        <h2>Tareas Pendientes</h2>
+        <ul class="task-list">
+          <li>✓ Revisar reportes mensuales</li>
+          <li>⏳ Actualizar inventario</li>
+          <li>⏳ Responder mensajes</li>
+          <li>⏳ Programar reunión</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

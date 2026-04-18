@@ -1,0 +1,185 @@
+<div class="root-dashboard">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <i class="fa-solid fa-crown"></i>
+      </div>
+      <h2 class="brand-name">Rosa Negra</h2>
+      <span class="role-badge">SuperAdmin</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a
+        (click)="setActiveView('dashboard')"
+        [class.active]="activeView === 'dashboard'"
+        class="nav-item"
+      >
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Panel de Control</span>
+      </a>
+      <a (click)="setActiveView('users')" [class.active]="activeView === 'users'" class="nav-item">
+        <i class="fa-solid fa-users"></i>
+        <span>Usuarios</span>
+      </a>
+      <a
+        (click)="setActiveView('admins')"
+        [class.active]="activeView === 'admins'"
+        class="nav-item"
+      >
+        <i class="fa-solid fa-user-shield"></i>
+        <span>Administradores</span>
+      </a>
+      <a
+        (click)="setActiveView('companies')"
+        [class.active]="activeView === 'companies'"
+        class="nav-item"
+      >
+        <i class="fa-solid fa-building"></i>
+        <span>Empresas</span>
+      </a>
+      <a
+        (click)="setActiveView('settings')"
+        [class.active]="activeView === 'settings'"
+        class="nav-item"
+      >
+        <i class="fa-solid fa-cog"></i>
+        <span>Configuración</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="avatar">
+          {{ getUserInitials() }}
+        </div>
+        <div class="user-info">
+          <p class="user-name">{{ user?.email || 'SuperAdmin' }}</p>
+          <p class="user-role">Root</p>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Cerrar Sesión</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="breadcrumb">
+          <i class="fa-solid fa-home"></i>
+          <span>{{ getBreadcrumb() }}</span>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <div class="time-display">
+          <i class="fa-solid fa-clock"></i>
+          <span>{{ currentTime }}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard View -->
+    <div *ngIf="activeView === 'dashboard'" class="view-content">
+      <section class="welcome-section">
+        <h1 class="page-title">
+          <i class="fa-solid fa-crown"></i>
+          Panel de SuperAdministrador
+        </h1>
+        <p class="page-subtitle">
+          Bienvenido de nuevo, <strong>{{ user?.email || 'Root' }}</strong>
+        </p>
+      </section>
+
+      <section class="stats-section">
+        <div class="stat-card green">
+          <div class="stat-icon">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="stat-details">
+            <h3 class="stat-value">0</h3>
+            <p class="stat-label">Usuarios Totales</p>
+          </div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-icon">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div class="stat-details">
+            <h3 class="stat-value">0</h3>
+            <p class="stat-label">Administradores</p>
+          </div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon">
+            <i class="fa-solid fa-building"></i>
+          </div>
+          <div class="stat-details">
+            <h3 class="stat-value">0</h3>
+            <p class="stat-label">Empresas</p>
+          </div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon">
+            <i class="fa-solid fa-check-circle"></i>
+          </div>
+          <div class="stat-details">
+            <h3 class="stat-value">0</h3>
+            <p class="stat-label">Solicitudes Pendientes</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Users View -->
+    <div *ngIf="activeView === 'users'" class="view-content">
+      <h1 class="page-title">
+        <i class="fa-solid fa-users"></i>
+        Gestión de Usuarios
+      </h1>
+      <div class="content-placeholder">
+        <i class="fa-solid fa-users"></i>
+        <p>Módulo de gestión de usuarios en desarrollo</p>
+      </div>
+    </div>
+
+    <!-- Admins View -->
+    <div *ngIf="activeView === 'admins'" class="view-content">
+      <h1 class="page-title">
+        <i class="fa-solid fa-user-shield"></i>
+        Gestión de Administradores
+      </h1>
+      <app-admin-list></app-admin-list>
+    </div>
+
+    <!-- Companies View -->
+    <div *ngIf="activeView === 'companies'" class="view-content">
+      <h1 class="page-title">
+        <i class="fa-solid fa-building"></i>
+        Gestión de Empresas
+      </h1>
+      <div class="content-placeholder">
+        <i class="fa-solid fa-building"></i>
+        <p>Módulo de gestión de empresas en desarrollo</p>
+      </div>
+    </div>
+
+    <!-- Settings View -->
+    <div *ngIf="activeView === 'settings'" class="view-content">
+      <h1 class="page-title">
+        <i class="fa-solid fa-cog"></i>
+        Configuración
+      </h1>
+      <div class="content-placeholder">
+        <i class="fa-solid fa-cog"></i>
+        <p>Módulo de configuración en desarrollo</p>
+      </div>
+    </div>
+  </main>
+</div>

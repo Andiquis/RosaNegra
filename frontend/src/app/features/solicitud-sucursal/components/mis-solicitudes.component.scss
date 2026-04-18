@@ -1,0 +1,546 @@
+.mis-solicitudes-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 40px 20px;
+}
+
+.content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+// Header
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    > i {
+      font-size: 48px;
+      color: #667eea;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #333;
+      margin: 0 0 8px 0;
+    }
+
+    .page-subtitle {
+      font-size: 16px;
+      color: #666;
+      margin: 0;
+    }
+  }
+}
+
+// Alertas
+.alert {
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  animation: slideIn 0.3s ease-out;
+
+  i {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  &.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+  }
+
+  &.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Loading
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+
+  i {
+    font-size: 48px;
+    color: #667eea;
+    margin-bottom: 16px;
+  }
+
+  p {
+    font-size: 16px;
+    color: #666;
+  }
+}
+
+// Grid de Solicitudes
+.solicitudes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 24px;
+}
+
+// Card de Solicitud
+.solicitud-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  animation: fadeIn 0.5s ease-out;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.card-header {
+  padding: 20px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+
+  .empresa-info {
+    display: flex;
+    gap: 16px;
+    flex: 1;
+    min-width: 0;
+
+    .empresa-logo,
+    .empresa-logo-placeholder {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .empresa-logo-placeholder {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+    }
+
+    .empresa-details {
+      flex: 1;
+      min-width: 0;
+
+      .empresa-nombre {
+        font-size: 18px;
+        font-weight: 700;
+        color: #333;
+        margin: 0 0 8px 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .sucursal-nombre {
+        font-size: 14px;
+        color: #666;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        i {
+          color: #667eea;
+          flex-shrink: 0;
+        }
+      }
+    }
+  }
+}
+
+// Badges de Estado
+.badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+
+  i {
+    font-size: 13px;
+  }
+
+  &.badge-warning {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+  }
+
+  &.badge-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+  }
+
+  &.badge-danger {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+  }
+}
+
+// Body de la Card
+.card-body {
+  padding: 20px;
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+
+    &:last-of-type {
+      border-bottom: none;
+    }
+
+    .info-label {
+      font-size: 14px;
+      color: #666;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      i {
+        color: #667eea;
+        width: 16px;
+      }
+    }
+
+    .info-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      text-align: right;
+
+      &.code {
+        font-family: 'Courier New', monospace;
+        background: #f8f9fa;
+        padding: 4px 10px;
+        border-radius: 6px;
+        color: #667eea;
+      }
+    }
+  }
+
+  .mensaje-section,
+  .rechazo-section {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 10px;
+
+    .mensaje-header,
+    .rechazo-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+
+      i {
+        color: #667eea;
+      }
+    }
+
+    .mensaje-content,
+    .rechazo-content {
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0;
+    }
+  }
+
+  .mensaje-section {
+    background: #f8f9fa;
+    border-left: 3px solid #667eea;
+
+    .mensaje-header {
+      color: #333;
+    }
+
+    .mensaje-content {
+      color: #555;
+    }
+  }
+
+  .rechazo-section {
+    background: #fff3cd;
+    border-left: 3px solid #ffc107;
+
+    .rechazo-header {
+      color: #856404;
+
+      i {
+        color: #ffc107;
+      }
+    }
+
+    .rechazo-content {
+      color: #856404;
+    }
+  }
+}
+
+// Footer de la Card
+.card-footer {
+  padding: 16px 20px;
+  background: #f8f9fa;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: flex-end;
+
+  .aprobada-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #155724;
+    font-weight: 600;
+    font-size: 14px;
+
+    i {
+      font-size: 18px;
+      color: #28a745;
+    }
+  }
+}
+
+// Botones
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+
+  i {
+    font-size: 14px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+
+    &:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+    }
+  }
+
+  &.btn-danger {
+    background: #dc3545;
+    color: white;
+
+    &:not(:disabled):hover {
+      background: #c82333;
+      transform: translateY(-2px);
+    }
+  }
+
+  &.btn-outline {
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+
+    &:not(:disabled):hover {
+      background: #667eea;
+      color: white;
+    }
+  }
+
+  &.btn-sm {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+
+// Empty State
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+
+  .empty-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+
+    i {
+      font-size: 56px;
+      color: #adb5bd;
+    }
+  }
+
+  h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 12px 0;
+  }
+
+  p {
+    font-size: 16px;
+    color: #666;
+    margin: 0 0 32px 0;
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .mis-solicitudes-container {
+    padding: 20px 16px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .header-left {
+      gap: 16px;
+
+      > i {
+        font-size: 36px;
+      }
+
+      .page-title {
+        font-size: 24px;
+      }
+
+      .page-subtitle {
+        font-size: 14px;
+      }
+    }
+
+    .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  .solicitudes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-header {
+    .empresa-info {
+      flex-direction: column;
+      text-align: center;
+
+      .empresa-logo,
+      .empresa-logo-placeholder {
+        margin: 0 auto;
+      }
+
+      .sucursal-nombre {
+        justify-content: center;
+      }
+    }
+  }
+
+  .info-row {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 6px;
+
+    .info-value {
+      text-align: left !important;
+    }
+  }
+
+  .card-footer {
+    justify-content: center;
+
+    .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+// Animación de spinner
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fa-spinner.fa-spin {
+  animation: spin 1s linear infinite;
+}

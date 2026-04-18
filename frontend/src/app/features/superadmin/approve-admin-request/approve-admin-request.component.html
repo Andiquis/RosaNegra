@@ -1,0 +1,188 @@
+<div class="approve-container">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando información de la solicitud...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="!loading && error" class="error-container">
+    <div class="error-icon">❌</div>
+    <h2>Error</h2>
+    <p>{{ error }}</p>
+    <button class="btn btn-secondary" (click)="goBack()">Volver al Dashboard</button>
+  </div>
+
+  <!-- Request Info -->
+  <div *ngIf="!loading && !error && requestInfo" class="request-info">
+    <div class="header">
+      <div class="icon">👑</div>
+      <h1>Solicitud de Administrador</h1>
+      <p class="subtitle">Revisa la información y toma una decisión</p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-header">
+        <h2>Información del Solicitante</h2>
+        <span
+          class="badge"
+          [class.badge-pending]="requestInfo.estado === 'pendiente'"
+          [class.badge-approved]="requestInfo.estado === 'aprobado'"
+          [class.badge-rejected]="requestInfo.estado === 'rechazado'"
+        >
+          {{ requestInfo.estado.toUpperCase() }}
+        </span>
+      </div>
+
+      <div class="user-info">
+        <div class="avatar-section">
+          <img
+            *ngIf="requestInfo.usuario.fotoUrl"
+            [src]="requestInfo.usuario.fotoUrl"
+            alt="Avatar"
+            class="avatar"
+          />
+          <div *ngIf="!requestInfo.usuario.fotoUrl" class="avatar-placeholder">
+            {{ requestInfo.usuario.nombre.charAt(0).toUpperCase() }}
+          </div>
+        </div>
+
+        <div class="details-section">
+          <div class="detail-row">
+            <span class="label">Nombre:</span>
+            <span class="value">{{ requestInfo.usuario.nombre }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Email:</span>
+            <span class="value">{{ requestInfo.usuario.email }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Teléfono:</span>
+            <span class="value">{{ requestInfo.usuario.telefono || 'No proporcionado' }}</span>
+          </div>
+          <div class="detail-row">
+            <span class="label">Fecha de Solicitud:</span>
+            <span class="value">{{ requestInfo.fechaSolicitud | date : 'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="requestInfo.mensajeSolicitante" class="message-section">
+        <h3>📝 Mensaje del Solicitante</h3>
+        <p class="message-content">{{ requestInfo.mensajeSolicitante }}</p>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div *ngIf="requestInfo.estado === 'pendiente'" class="action-buttons">
+      <button class="btn btn-approve" (click)="approveRequest()" [disabled]="processing">
+        <span *ngIf="!processing">✅ Aprobar Solicitud</span>
+        <span *ngIf="processing">Procesando...</span>
+      </button>
+      <button class="btn btn-reject" (click)="openRejectModal()" [disabled]="processing">
+        ❌ Rechazar Solicitud
+      </button>
+      <button class="btn btn-secondary" (click)="goBack()" [disabled]="processing">← Volver</button>
+    </div>
+
+    <div *ngIf="requestInfo.estado !== 'pendiente'" class="action-buttons">
+      <button class="btn btn-secondary" (click)="goBack()">← Volver al Dashboard</button>
+    </div>
+  </div>
+
+  <!-- Approve Confirmation Modal -->
+  <div *ngIf="showApproveModal" class="modal-overlay" (click)="cancelApprove()">
+    <div class="modal-content approve-modal" (click)="$event.stopPropagation()">
+      <div class="modal-icon success-icon">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+          <path
+            d="M8 12l2 2 4-4"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <div class="modal-header">
+        <h2>Aprobar Solicitud</h2>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">¿Estás seguro de que deseas aprobar esta solicitud?</p>
+        <div class="info-box" *ngIf="requestInfo && requestInfo.usuario">
+          <p>
+            <strong>{{ requestInfo.usuario.nombre }}</strong> obtendrá acceso como administrador.
+          </p>
+          <p class="small-text">El usuario recibirá una notificación por email.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="cancelApprove()" [disabled]="processing">
+          Cancelar
+        </button>
+        <button class="btn btn-approve" (click)="confirmApprove()" [disabled]="processing">
+          <span *ngIf="!processing">✅ Confirmar Aprobación</span>
+          <span *ngIf="processing">Procesando...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="showSuccessMessage" class="success-overlay">
+    <div class="success-card">
+      <div class="success-icon-wrapper">
+        <svg width="100" height="100" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="#2ed573" stroke-width="2" />
+          <path
+            d="M8 12l2 2 4-4"
+            stroke="#2ed573"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <h2>¡Solicitud Aprobada!</h2>
+      <p>{{ successMessage }}</p>
+      <div class="redirect-info">
+        <div class="spinner-small"></div>
+        <span>Redirigiendo al dashboard...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reject Modal -->
+  <div *ngIf="showRejectModal" class="modal-overlay" (click)="closeRejectModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Rechazar Solicitud</h2>
+        <button class="close-btn" (click)="closeRejectModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <p>¿Estás seguro de que deseas rechazar esta solicitud?</p>
+        <p class="warning">Esta acción no se puede deshacer y el usuario será notificado.</p>
+
+        <label for="motivoRechazo">Motivo del rechazo (opcional):</label>
+        <textarea
+          id="motivoRechazo"
+          [(ngModel)]="motivoRechazo"
+          placeholder="Explica brevemente por qué se rechaza la solicitud..."
+          maxlength="500"
+          rows="4"
+        ></textarea>
+        <small>{{ motivoRechazo.length }}/500 caracteres</small>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeRejectModal()" [disabled]="processing">
+          Cancelar
+        </button>
+        <button class="btn btn-reject" (click)="rejectRequest()" [disabled]="processing">
+          <span *ngIf="!processing">Confirmar Rechazo</span>
+          <span *ngIf="processing">Procesando...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

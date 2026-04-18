@@ -1,0 +1,106 @@
+@if (modalService.isOpen()) {
+  <div class="modal-overlay" (click)="onOverlayClick($event)">
+    <div class="modal-container" [class]="getModalTypeClass()">
+      <!-- Header -->
+      <div class="modal-header">
+        <div class="modal-icon">
+          <i [class]="getIconClass()"></i>
+        </div>
+        <h3 class="modal-title">{{ modalService.config()?.title }}</h3>
+        @if (modalService.config()?.showCancel !== false) {
+          <button class="close-btn" (click)="modalService.doCancel()" type="button">
+            <i class="fas fa-times"></i>
+          </button>
+        }
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <p class="modal-message">{{ modalService.config()?.message }}</p>
+
+        <!-- Warning items list -->
+        @if (modalService.config()?.warningItems?.length) {
+          <ul class="warning-list">
+            @for (item of modalService.config()?.warningItems; track item) {
+              <li>
+                <i class="fas fa-circle"></i>
+                <span>{{ item }}</span>
+              </li>
+            }
+          </ul>
+        }
+
+        <!-- Input field for prompts -->
+        @if (modalService.config()?.type === 'prompt' || modalService.config()?.type === 'input') {
+          <div class="input-group">
+            @if (modalService.config()?.inputLabel) {
+              <label class="input-label">{{ modalService.config()?.inputLabel }}</label>
+            }
+            <input
+              [type]="modalService.config()?.inputType || 'text'"
+              class="modal-input"
+              [placeholder]="modalService.config()?.inputPlaceholder || ''"
+              [value]="modalService.inputValue()"
+              (input)="modalService.setInputValue($any($event.target).value)"
+              autofocus
+            />
+          </div>
+        }
+
+        <!-- Confirm text input -->
+        @if (modalService.config()?.confirmText) {
+          <div class="confirm-text-group">
+            <label class="confirm-label">
+              <i class="fas fa-shield-alt"></i>
+              {{ modalService.config()?.confirmTextLabel }}
+            </label>
+            <input
+              type="text"
+              class="modal-input confirm-input"
+              [placeholder]="modalService.config()?.confirmText"
+              [value]="modalService.confirmInputValue()"
+              (input)="modalService.setConfirmInputValue($any($event.target).value)"
+              [class.is-valid]="modalService.isConfirmTextValid() && modalService.confirmInputValue()"
+              [class.is-invalid]="!modalService.isConfirmTextValid() && modalService.confirmInputValue()"
+            />
+            @if (!modalService.isConfirmTextValid() && modalService.confirmInputValue()) {
+              <span class="validation-hint">
+                <i class="fas fa-exclamation-circle"></i>
+                El texto no coincide
+              </span>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        @if (modalService.config()?.showCancel !== false) {
+          <button
+            class="btn btn-cancel"
+            [class]="'btn-' + (modalService.config()?.cancelButton?.type || 'secondary')"
+            (click)="modalService.doCancel()"
+            type="button"
+          >
+            @if (modalService.config()?.cancelButton?.icon) {
+              <i [class]="modalService.config()?.cancelButton?.icon"></i>
+            }
+            {{ modalService.config()?.cancelButton?.text || 'Cancelar' }}
+          </button>
+        }
+        <button
+          class="btn btn-confirm"
+          [class]="'btn-' + (modalService.config()?.confirmButton?.type || 'primary')"
+          (click)="modalService.doConfirm()"
+          [disabled]="!canConfirm()"
+          type="button"
+        >
+          @if (modalService.config()?.confirmButton?.icon) {
+            <i [class]="modalService.config()?.confirmButton?.icon"></i>
+          }
+          {{ modalService.config()?.confirmButton?.text || 'Confirmar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

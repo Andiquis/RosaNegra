@@ -1,0 +1,27 @@
+# DEPENDENCIES
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# NESTJS / BACKEND
+dist/
+coverage/
+.env
+.env.development
+.env.production
+.env.test
+
+# ANGULAR / FRONTENDS / ELECTRON
+.angular/
+.idea/
+.vscode/
+electron-dist/
+
+# SYSTEM
+.DS_Store
+Thumbs.db
+*.log
+
+# OTHERS
+*.sqlite
+*.sqlite-journal

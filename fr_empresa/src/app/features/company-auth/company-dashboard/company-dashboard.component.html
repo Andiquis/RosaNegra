@@ -1,0 +1,356 @@
+<div class="company-dashboard" [class.menu-open]="menuOpen">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <!-- Logo & Brand -->
+      <div class="header-brand">
+        <div class="logo">
+          <img src="https://i.pinimg.com/1200x/8c/f5/ab/8cf5ab37d3ed04a5bdceae8aa8d967ea.jpg" alt="XQ Asis" />
+        </div>
+        <div class="brand-info">
+          <h1>XQ Asis</h1>
+          <span class="branch-name" *ngIf="company">{{ company.nombreSucursal }}</span>
+        </div>
+      </div>
+
+      <!-- Desktop Only: Actions -->
+      <div class="header-actions desktop-only">
+        <div class="branch-badge" *ngIf="company">
+          <i class="fa-solid fa-building"></i>
+          <span>{{ company.codigoSucursal }}</span>
+          <span class="matrix-badge" *ngIf="company.esMatriz">
+            <i class="fa-solid fa-star"></i> Matriz
+          </span>
+        </div>
+        <button class="btn-logout" (click)="logout()">
+          <i class="fa-solid fa-sign-out-alt"></i>
+          <span>Cerrar Sesión</span>
+        </button>
+      </div>
+
+      <!-- Mobile & Tablet: Menu Toggle -->
+      <button class="menu-toggle mobile-tablet" (click)="menuOpen = !menuOpen">
+        <i class="fa-solid" [class.fa-bars]="!menuOpen" [class.fa-times]="menuOpen"></i>
+      </button>
+    </div>
+
+    <!-- Mobile & Tablet Navigation Drawer -->
+    <nav class="mobile-nav" *ngIf="menuOpen" (click)="$event.stopPropagation()">
+      <div class="mobile-nav-header" *ngIf="company">
+        <div class="branch-info">
+          <i class="fa-solid fa-building"></i>
+          <div>
+            <strong>{{ company.nombreSucursal }}</strong>
+            <span>{{ company.codigoSucursal }}</span>
+          </div>
+        </div>
+        <span class="matrix-badge" *ngIf="company.esMatriz">
+          <i class="fa-solid fa-star"></i> Matriz
+        </span>
+      </div>
+      
+      <div class="mobile-nav-items">
+        <button (click)="activeTab = 'attendance'; menuOpen = false" [class.active]="activeTab === 'attendance'">
+          <i class="fa-solid fa-user-check"></i> Asistencias
+        </button>
+        <button (click)="activeTab = 'schedules'; menuOpen = false" [class.active]="activeTab === 'schedules'">
+          <i class="fa-solid fa-calendar-alt"></i> Horarios
+        </button>
+        <button (click)="activeTab = 'info'; menuOpen = false" [class.active]="activeTab === 'info'">
+          <i class="fa-solid fa-building"></i> Información
+        </button>
+      </div>
+      
+      <button class="mobile-logout" (click)="logout()">
+        <i class="fa-solid fa-sign-out-alt"></i> Cerrar Sesión
+      </button>
+    </nav>
+  </header>
+
+  <!-- Click outside to close menu -->
+  <div class="menu-overlay" *ngIf="menuOpen" (click)="menuOpen = false"></div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="loading-card">
+      <div class="spinner">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+      </div>
+      <p>Cargando información...</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="dashboard-content" *ngIf="!loading && company">
+    <!-- Tab Navigation (Tablet+) -->
+    <nav class="tab-nav tablet-up">
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'attendance'" 
+        (click)="activeTab = 'attendance'"
+      >
+        <i class="fa-solid fa-user-check"></i>
+        <span>Asistencias</span>
+        <span class="badge" *ngIf="asistencias.length > 0">{{ asistencias.length }}</span>
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'schedules'" 
+        (click)="activeTab = 'schedules'"
+      >
+        <i class="fa-solid fa-calendar-alt"></i>
+        <span>Horarios</span>
+        <span class="badge" *ngIf="empleados.length > 0">{{ empleados.length }}</span>
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'info'" 
+        (click)="activeTab = 'info'"
+      >
+        <i class="fa-solid fa-building"></i>
+        <span>Información</span>
+      </button>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- TAB: ATTENDANCE (Principal) -->
+    <!-- ============================================================ -->
+    <section *ngIf="activeTab === 'attendance'" class="tab-content attendance-tab">
+      <div class="section-header glass-card">
+        <div class="header-info">
+          <h2><i class="fa-solid fa-user-check"></i> Marcar Asistencia</h2>
+          <p>Registra entrada y salida de usuarios</p>
+        </div>
+        <button class="btn-refresh" (click)="loadAsistencias()" [disabled]="loadingAsistencias">
+          <i class="fa-solid fa-sync" [class.fa-spin]="loadingAsistencias"></i>
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div *ngIf="loadingAsistencias" class="empty-state glass-card">
+        <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+        <p>Cargando asistencias...</p>
+      </div>
+
+      <!-- Empty -->
+      <div *ngIf="!loadingAsistencias && asistencias.length === 0" class="empty-state glass-card">
+        <i class="fa-solid fa-users-slash fa-2x"></i>
+        <p>No hay usuarios asignados</p>
+      </div>
+
+      <!-- Attendance Cards -->
+      <div class="attendance-list" *ngIf="!loadingAsistencias && asistencias.length > 0">
+        <div 
+          class="attendance-card glass-card" 
+          *ngFor="let emp of asistencias"
+          [class.sin-marcar]="getEstadoAsistencia(emp) === 'sin_marcar'"
+          [class.en-curso]="getEstadoAsistencia(emp) === 'en_curso'"
+          [class.completo]="getEstadoAsistencia(emp) === 'completo'"
+        >
+          <div class="card-top">
+            <div class="avatar">
+              <img *ngIf="emp.foto_url" [src]="emp.foto_url" [alt]="emp.nombre" />
+              <i *ngIf="!emp.foto_url" class="fa-solid fa-user"></i>
+            </div>
+            <div class="employee-details">
+              <h4>{{ emp.nombre }}</h4>
+              <span class="cargo">{{ emp.cargo }}</span>
+              <div class="scheduled-time">
+                <i class="fa-regular fa-clock"></i>
+                {{ emp.hora_entrada_programada?.substring(0,5) || '--:--' }} - 
+                {{ emp.hora_salida_programada?.substring(0,5) || '--:--' }}
+              </div>
+            </div>
+            <div class="status-indicator" [class]="getEstadoAsistencia(emp)">
+              <span class="status-dot"></span>
+              <span class="status-text">{{ getEstadoLabel(emp) }}</span>
+            </div>
+          </div>
+
+          <!-- Attendance Info when marked -->
+          <div class="attendance-info" *ngIf="emp.asistencia">
+            <div class="info-row">
+              <span class="info-label">Entrada:</span>
+              <span class="info-value">{{ emp.asistencia.hora_entrada?.substring(0,5) || '--:--' }}</span>
+            </div>
+            <div class="info-row" *ngIf="emp.asistencia.hora_salida">
+              <span class="info-label">Salida:</span>
+              <span class="info-value">{{ emp.asistencia.hora_salida.substring(0,5) }}</span>
+            </div>
+            <div class="info-row warning" *ngIf="emp.asistencia.minutos_tardanza > 0">
+              <span class="info-label">Tardanza:</span>
+              <span class="info-value">{{ emp.asistencia.minutos_tardanza }} min</span>
+            </div>
+            <div class="info-row success" *ngIf="emp.asistencia.horas_trabajadas">
+              <span class="info-label">Trabajadas:</span>
+              <span class="info-value">{{ emp.asistencia.horas_trabajadas }}h</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="card-actions">
+            <button 
+              *ngIf="getEstadoAsistencia(emp) === 'sin_marcar'"
+              class="btn-action entrada" 
+              (click)="marcarEntrada(emp)"
+              [disabled]="procesandoAsistencia"
+            >
+              <i class="fa-solid fa-sign-in-alt"></i>
+              <span>Marcar Entrada</span>
+            </button>
+
+            <button 
+              *ngIf="getEstadoAsistencia(emp) === 'en_curso'"
+              class="btn-action salida" 
+              (click)="marcarSalida(emp)"
+              [disabled]="procesandoAsistencia"
+            >
+              <i class="fa-solid fa-sign-out-alt"></i>
+              <span>Marcar Salida</span>
+            </button>
+
+            <div *ngIf="getEstadoAsistencia(emp) === 'completo'" class="completed-badge">
+              <i class="fa-solid fa-check-circle"></i>
+              <span>Jornada Completa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB: SCHEDULES -->
+    <!-- ============================================================ -->
+    <section *ngIf="activeTab === 'schedules'" class="tab-content schedules-tab">
+      <div class="section-header glass-card">
+        <div class="header-info">
+          <h2><i class="fa-solid fa-calendar-alt"></i> Horarios de Usuarios</h2>
+          <p>Consulta los horarios asignados</p>
+        </div>
+        <button class="btn-refresh" (click)="loadSchedules()" [disabled]="loadingSchedules">
+          <i class="fa-solid fa-sync" [class.fa-spin]="loadingSchedules"></i>
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div *ngIf="loadingSchedules" class="empty-state glass-card">
+        <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+        <p>Cargando horarios...</p>
+      </div>
+
+      <!-- Empty -->
+      <div *ngIf="!loadingSchedules && empleados.length === 0" class="empty-state glass-card">
+        <i class="fa-solid fa-calendar-xmark fa-2x"></i>
+        <p>No hay usuarios con horarios</p>
+      </div>
+
+      <!-- Schedule Cards -->
+      <div class="schedule-list" *ngIf="!loadingSchedules && empleados.length > 0">
+        <div class="schedule-card glass-card" *ngFor="let emp of empleados">
+          <div class="employee-header">
+            <div class="avatar">
+              <img *ngIf="emp.foto_url" [src]="emp.foto_url" [alt]="emp.nombre" />
+              <i *ngIf="!emp.foto_url" class="fa-solid fa-user"></i>
+            </div>
+            <div class="employee-info">
+              <h4>{{ emp.nombre }}</h4>
+              <span class="cargo">{{ emp.cargo }}</span>
+            </div>
+            <span class="turno-badge" [class]="getTurnoClass(emp.turno)">
+              {{ getTurnoLabel(emp.turno) }}
+            </span>
+          </div>
+          
+          <div class="schedule-details">
+            <div class="time-range">
+              <i class="fa-solid fa-clock"></i>
+              <span>{{ (emp.hora_entrada ? emp.hora_entrada.substring(0,5) : '--:--') }} - {{ (emp.hora_salida ? emp.hora_salida.substring(0,5) : '--:--') }}</span>
+            </div>
+            <div class="days-grid">
+              <span 
+                *ngFor="let dia of dias" 
+                class="day-chip"
+                [class.active]="trabajaEnDia(emp, dia.num)"
+              >
+                {{ dia.corto }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB: INFO -->
+    <!-- ============================================================ -->
+    <section *ngIf="activeTab === 'info'" class="tab-content info-tab">
+      <div class="welcome-card glass-card">
+        <div class="welcome-icon">
+          <i class="fa-solid fa-building"></i>
+        </div>
+        <div class="welcome-text">
+          <h2>{{ company.nombreSucursal }}</h2>
+          <p>Información de la sucursal</p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card glass-card">
+          <div class="card-icon purple">
+            <i class="fa-solid fa-hashtag"></i>
+          </div>
+          <div class="card-content">
+            <span class="label">Código</span>
+            <strong>{{ company.codigoSucursal }}</strong>
+          </div>
+        </div>
+
+        <div class="info-card glass-card" *ngIf="company.emailSucursal">
+          <div class="card-icon green">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div class="card-content">
+            <span class="label">Email</span>
+            <strong>{{ company.emailSucursal }}</strong>
+          </div>
+        </div>
+
+        <div class="info-card glass-card">
+          <div class="card-icon blue">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="card-content">
+            <span class="label">Usuarios</span>
+            <strong>{{ empleados.length }}</strong>
+          </div>
+        </div>
+
+        <div class="info-card glass-card" *ngIf="company.esMatriz">
+          <div class="card-icon orange">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <div class="card-content">
+            <span class="label">Tipo</span>
+            <strong>Sucursal Matriz</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav mobile-only" *ngIf="!loading && company">
+    <button [class.active]="activeTab === 'attendance'" (click)="activeTab = 'attendance'">
+      <i class="fa-solid fa-user-check"></i>
+      <span>Asistencias</span>
+    </button>
+    <button [class.active]="activeTab === 'schedules'" (click)="activeTab = 'schedules'">
+      <i class="fa-solid fa-calendar-alt"></i>
+      <span>Horarios</span>
+    </button>
+    <button [class.active]="activeTab === 'info'" (click)="activeTab = 'info'">
+      <i class="fa-solid fa-building"></i>
+      <span>Info</span>
+    </button>
+  </nav>
+</div>

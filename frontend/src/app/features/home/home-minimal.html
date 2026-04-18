@@ -1,0 +1,198 @@
+<!-- Hero Section - Minimal -->
+<section class="hero-section">
+  <div class="hero-background">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+  </div>
+
+  <div class="hero-container">
+    <div class="hero-content">
+      <!-- Logo -->
+      <div class="logo-wrapper animate-fade-in">
+        <span class="rose-icon">🌹</span>
+        <h1 class="brand-title">
+          <span class="brand-text">Rosa</span>
+          <span class="brand-text-accent">Negra</span>
+        </h1>
+      </div>
+
+      <!-- Title -->
+      <h2 class="hero-title animate-fade-in-delay-1">Control de asistencia<br />para tu equipo</h2>
+
+      <!-- Description -->
+      <p class="hero-description animate-fade-in-delay-2">Simple, elegante y efectivo</p>
+
+      <!-- Actions -->
+      <div class="hero-actions animate-fade-in-delay-3">
+        <button class="btn btn-primary" routerLink="/auth/login">
+          <span class="btn-text">Iniciar Sesión</span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+        <button class="btn btn-secondary" (click)="scrollToFeatures()">
+          <span class="btn-text">Conoce Más</span>
+        </button>
+      </div>
+
+      <!-- Mini Stats -->
+      <div class="hero-mini-stats animate-fade-in-delay-4">
+        <span class="mini-stat">Seguro</span>
+        <span class="divider">•</span>
+        <span class="mini-stat">Rápido</span>
+        <span class="divider">•</span>
+        <span class="mini-stat">Confiable</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" #featuresSection>
+  <div class="section-header">
+    <h2 class="section-title">¿Por qué elegir Rosa Negra?</h2>
+    <p class="section-subtitle">Una solución completa para la gestión de tu personal</p>
+  </div>
+
+  <div class="features-grid">
+    @for (feature of features; track feature.title) {
+    <div class="feature-card">
+      <div class="feature-icon">{{ feature.icon }}</div>
+      <h3 class="feature-title">{{ feature.title }}</h3>
+      <p class="feature-description">{{ feature.description }}</p>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+  <div class="section-header">
+    <h2 class="section-title" style="color: white">Números que hablan por sí solos</h2>
+  </div>
+
+  <div class="stats-container">
+    @for (stat of stats; track stat.label) {
+    <div class="stat-item">
+      <div class="stat-number">{{ stat.value }}</div>
+      <div class="stat-label">{{ stat.label }}</div>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works-section">
+  <div class="section-header">
+    <h2 class="section-title">¿Cómo funciona?</h2>
+    <p class="section-subtitle">Empieza en minutos, no en días</p>
+  </div>
+
+  <div class="steps-container">
+    @for (step of steps; track step.number) {
+    <div class="step">
+      <div class="step-number">{{ step.number }}</div>
+      <div class="step-content">
+        <div class="step-icon">{{ step.icon }}</div>
+        <h3 class="step-title">{{ step.title }}</h3>
+        <p class="step-description">{{ step.description }}</p>
+      </div>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="benefits-section">
+  <div class="section-header">
+    <h2 class="section-title">Beneficios para tu negocio</h2>
+  </div>
+
+  <div class="benefits-content">
+    <div class="benefits-text">
+      <h2 class="section-title">Optimiza tu gestión con Rosa Negra</h2>
+      <p class="benefits-description">
+        Nuestra plataforma está diseñada específicamente para el sector de restaurantes y bares,
+        entendiendo tus necesidades únicas.
+      </p>
+
+      <ul class="benefits-list">
+        @for (benefit of benefits; track benefit.title) {
+        <li>
+          <span class="check-icon">✓</span>
+          <span>{{ benefit.title }}</span>
+        </li>
+        }
+      </ul>
+
+      <button class="btn btn-cta" routerLink="/auth/login">
+        Prueba Gratis Ahora
+        <span class="arrow">→</span>
+      </button>
+    </div>
+
+    <div class="benefits-visual">
+      <div class="visual-card card-1">
+        <div class="card-icon">📊</div>
+        <div class="card-text">Reportes en Tiempo Real</div>
+      </div>
+      <div class="visual-card card-2">
+        <div class="card-icon">📱</div>
+        <div class="card-text">App Móvil</div>
+      </div>
+      <div class="visual-card card-3">
+        <div class="card-icon">🔔</div>
+        <div class="card-text">Notificaciones</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="cta-content">
+    <h2 class="cta-title">¿Listo para comenzar?</h2>
+    <p class="cta-subtitle">Únete a cientos de negocios que confían en Rosa Negra</p>
+
+    <div class="cta-buttons">
+      <button class="btn btn-light" routerLink="/auth/register">Crear Cuenta Gratis</button>
+      <button class="btn btn-secondary" routerLink="/auth/login">Iniciar Sesión</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3 class="footer-logo">Rosa Negra</h3>
+      <p>Sistema de control de asistencia para restaurantes y bares modernos.</p>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-column">
+        <h4>Producto</h4>
+        <a routerLink="/">Características</a>
+        <a routerLink="/">Precios</a>
+        <a routerLink="/">Casos de uso</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Empresa</h4>
+        <a routerLink="/">Sobre nosotros</a>
+        <a routerLink="/">Blog</a>
+        <a routerLink="/">Contacto</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <a routerLink="/">Términos</a>
+        <a routerLink="/">Privacidad</a>
+        <a routerLink="/">Cookies</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 Rosa Negra. Todos los derechos reservados.</p>
+  </div>
+</footer>

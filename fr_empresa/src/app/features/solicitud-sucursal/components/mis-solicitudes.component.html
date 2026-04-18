@@ -1,0 +1,175 @@
+<div class="mis-solicitudes-container">
+  <div class="content-wrapper">
+    <!-- Header -->
+    <div class="page-header">
+      <div class="header-left">
+        <i class="fas fa-clipboard-list"></i>
+        <div>
+          <h1 class="page-title">Mis Solicitudes</h1>
+          <p class="page-subtitle">Revisa el estado de tus solicitudes de unión a sucursales</p>
+        </div>
+      </div>
+      <button class="btn btn-primary" routerLink="/solicitudes/crear">
+        <i class="fas fa-plus"></i>
+        Nueva Solicitud
+      </button>
+    </div>
+
+    <!-- Alertas -->
+    @if (successMessage()) {
+    <div class="alert alert-success">
+      <i class="fas fa-check-circle"></i>
+      <span>{{ successMessage() }}</span>
+    </div>
+    } @if (errorMessage()) {
+    <div class="alert alert-error">
+      <i class="fas fa-exclamation-circle"></i>
+      <span>{{ errorMessage() }}</span>
+    </div>
+    }
+
+    <!-- Loading -->
+    @if (isLoading()) {
+    <div class="loading-container">
+      <i class="fas fa-spinner fa-spin"></i>
+      <p>Cargando solicitudes...</p>
+    </div>
+    }
+
+    <!-- Lista de Solicitudes -->
+    @if (!isLoading() && solicitudes().length > 0) {
+    <div class="solicitudes-grid">
+      @for (solicitud of solicitudes(); track solicitud.id_solicitud) {
+      <div class="solicitud-card">
+        <!-- Header de la Card -->
+        <div class="card-header">
+          <div class="empresa-info">
+            @if (solicitud.logo_url) {
+            <img [src]="solicitud.logo_url" [alt]="solicitud.nombre_empresa" class="empresa-logo" />
+            } @else {
+            <div class="empresa-logo-placeholder">
+              <i class="fas fa-building"></i>
+            </div>
+            }
+            <div class="empresa-details">
+              <h3 class="empresa-nombre">{{ solicitud.nombre_empresa }}</h3>
+              <p class="sucursal-nombre">
+                <i class="fas fa-map-marker-alt"></i>
+                {{ solicitud.nombre_sucursal }}
+              </p>
+            </div>
+          </div>
+          <span class="badge" [ngClass]="getEstadoBadgeClass(solicitud.estado)">
+            <i class="fas" [ngClass]="getEstadoIcon(solicitud.estado)"></i>
+            {{ solicitud.estado }}
+          </span>
+        </div>
+
+        <!-- Body de la Card -->
+        <div class="card-body">
+          <!-- Código de Sucursal -->
+          <div class="info-row">
+            <span class="info-label">
+              <i class="fas fa-barcode"></i>
+              Código:
+            </span>
+            <span class="info-value code">{{ solicitud.codigo_sucursal }}</span>
+          </div>
+
+          <!-- Ubicación -->
+          @if (solicitud.ciudad_sucursal) {
+          <div class="info-row">
+            <span class="info-label">
+              <i class="fas fa-location-dot"></i>
+              Ubicación:
+            </span>
+            <span class="info-value">{{ solicitud.ciudad_sucursal }}</span>
+          </div>
+          }
+
+          <!-- Fecha de Solicitud -->
+          <div class="info-row">
+            <span class="info-label">
+              <i class="fas fa-calendar"></i>
+              Enviada:
+            </span>
+            <span class="info-value">{{ formatDate(solicitud.fecha_solicitud) }}</span>
+          </div>
+
+          <!-- Fecha de Respuesta -->
+          @if (solicitud.fecha_respuesta) {
+          <div class="info-row">
+            <span class="info-label">
+              <i class="fas fa-calendar-check"></i>
+              Respondida:
+            </span>
+            <span class="info-value">{{ formatDate(solicitud.fecha_respuesta) }}</span>
+          </div>
+          }
+
+          <!-- Mensaje del Usuario -->
+          @if (solicitud.mensaje_usuario) {
+          <div class="mensaje-section">
+            <div class="mensaje-header">
+              <i class="fas fa-comment-dots"></i>
+              <span>Tu mensaje:</span>
+            </div>
+            <p class="mensaje-content">{{ solicitud.mensaje_usuario }}</p>
+          </div>
+          }
+
+          <!-- Motivo de Rechazo -->
+          @if (solicitud.estado === EstadoSolicitud.RECHAZADA && solicitud.motivo_rechazo) {
+          <div class="rechazo-section">
+            <div class="rechazo-header">
+              <i class="fas fa-info-circle"></i>
+              <span>Motivo del rechazo:</span>
+            </div>
+            <p class="rechazo-content">{{ solicitud.motivo_rechazo }}</p>
+          </div>
+          }
+        </div>
+
+        <!-- Footer de la Card -->
+        <div class="card-footer">
+          @if (solicitud.estado === EstadoSolicitud.PENDIENTE) {
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="cancelarSolicitud(solicitud.id_solicitud, solicitud.nombre_sucursal)"
+          >
+            <i class="fas fa-times"></i>
+            Cancelar Solicitud
+          </button>
+          } @if (solicitud.estado === EstadoSolicitud.APROBADA) {
+          <div class="aprobada-message">
+            <i class="fas fa-party-horn"></i>
+            <span>¡Felicitaciones! Tu solicitud fue aprobada</span>
+          </div>
+          } @if (solicitud.estado === EstadoSolicitud.RECHAZADA) {
+          <button class="btn btn-outline btn-sm" routerLink="/solicitudes/crear">
+            <i class="fas fa-redo"></i>
+            Enviar Nueva Solicitud
+          </button>
+          }
+        </div>
+      </div>
+      }
+    </div>
+    }
+
+    <!-- Sin Solicitudes -->
+    @if (!isLoading() && solicitudes().length === 0 && !errorMessage()) {
+    <div class="empty-state">
+      <div class="empty-icon">
+        <i class="fas fa-inbox"></i>
+      </div>
+      <h3>No tienes solicitudes</h3>
+      <p>Aún no has enviado ninguna solicitud de unión a sucursales</p>
+      <button class="btn btn-primary" routerLink="/solicitudes/crear">
+        <i class="fas fa-plus"></i>
+        Crear Primera Solicitud
+      </button>
+    </div>
+    }
+  </div>
+</div>

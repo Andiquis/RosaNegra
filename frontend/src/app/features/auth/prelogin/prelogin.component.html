@@ -1,0 +1,67 @@
+<div class="auth-container">
+  <!-- Selector de tipo de usuario -->
+  <div class="user-type-selector">
+    <div class="selector-header">
+      <div class="logo-container">
+        <img
+          src="https://i.pinimg.com/1200x/8c/f5/ab/8cf5ab37d3ed04a5bdceae8aa8d967ea.jpg"
+          alt="XQ Asis Logo"
+          class="logo-img"
+        />
+      </div>
+      <h1 class="brand-name">XQ Asis</h1>
+      <p class="brand-company">Selecciona cómo deseas iniciar sesión</p>
+    </div>
+
+    <div class="user-type-cards">
+      <div class="user-type-card" (click)="selectUserType('superadmin')">
+        <div class="card-icon superadmin-icon">
+          <i class="fa-solid fa-crown"></i>
+        </div>
+        <h3 class="card-title">Super Administrador</h3>
+        <p class="card-description">
+          Acceso total al sistema con permisos para gestionar administradores, empresas y
+          configuraciones globales
+        </p>
+        <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <div class="user-type-card" (click)="selectUserType('admin')">
+        <div class="card-icon admin-icon">
+          <i class="fa-solid fa-user-tie"></i>
+        </div>
+        <h3 class="card-title">Administrador</h3>
+        <p class="card-description">
+          Acceso completo al sistema para gestionar empleados, reportes y configuración
+        </p>
+        <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <div class="user-type-card" (click)="selectUserType('company')">
+        <div class="card-icon company-icon" style="color: #43cea2">
+          <i class="fa-solid fa-building"></i>
+        </div>
+        <h3 class="card-title">Empresa</h3>
+        <p class="card-description">
+          Gestiona tu restobar, horarios de equipo y visualiza estadísticas generales
+        </p>
+        <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <div class="user-type-card" (click)="selectUserType('user')">
+        <div class="card-icon user-icon">
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <h3 class="card-title">Usuario</h3>
+        <p class="card-description">
+          Regístrate como usuario y accede a nuestros servicios y reservaciones
+        </p>
+        <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+    </div>
+
+    <div class="back-link">
+      <a routerLink="/"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
+    </div>
+  </div>
+</div>

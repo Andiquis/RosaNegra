@@ -1,0 +1,60 @@
+<div class="auth-container">
+  <!-- Orbs decorativos adicionales (estilo home) -->
+  <div class="gradient-orb-2"></div>
+  <div class="gradient-orb-3"></div>
+
+  <!-- Líneas decorativas flotantes (estilo home) -->
+  <div class="lines-container">
+    <div class="line line-1"></div>
+    <div class="line line-2"></div>
+    <div class="line line-3"></div>
+    <div class="line line-4"></div>
+    <div class="line line-5"></div>
+    <div class="line line-6"></div>
+    <div class="line line-7"></div>
+    <div class="line line-8"></div>
+  </div>
+
+  <!-- Selector de tipo de usuario -->
+  <div class="user-type-selector">
+    <div class="selector-header">
+      <div class="logo-container">
+        <img
+          src="https://i.pinimg.com/1200x/8c/f5/ab/8cf5ab37d3ed04a5bdceae8aa8d967ea.jpg"
+          alt="XQ Asis Logo"
+          class="logo-img"
+        />
+      </div>
+      <h1 class="brand-name">xQAsis</h1>
+      <p class="brand-company">Portal de Administradores y Empresas</p>
+    </div>
+
+    <div class="user-type-cards">
+      <div class="user-type-card" (click)="selectUserType('admin')">
+        <div class="card-icon admin-icon">
+          <i class="fa-solid fa-user-tie"></i>
+        </div>
+        <h3 class="card-title">Administrador</h3>
+        <p class="card-description">
+          Acceso completo al sistema para gestionar empleados, reportes y configuración
+        </p>
+        <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <div class="user-type-card" (click)="selectUserType('company')">
+        <div class="card-icon company-icon">
+          <i class="fa-solid fa-building"></i>
+        </div>
+        <h3 class="card-title">Empresa</h3>
+        <p class="card-description">
+          Gestiona tu restobar, horarios de equipo y visualiza estadísticas generales
+        </p>
+        <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+    </div>
+
+    <div class="back-link">
+      <a routerLink="/"><i class="fa-solid fa-arrow-left"></i> Volver al inicio</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,222 @@
+<div class="auth-container">
+  <div class="login-form-container">
+    <button class="back-button" (click)="goToLogin()">← Volver al login</button>
+
+    <div class="form-card">
+      <div class="form-header">
+        <div class="user-type-badge company-badge">
+          <span class="badge-icon">🏢</span>
+          <span class="badge-text">Registro de Empresa</span>
+        </div>
+        <h2 class="form-title">Crear Cuenta de Empresa</h2>
+        <p class="form-subtitle">Registra tu restobar en el sistema</p>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <!-- Nombre de Empresa -->
+        <div class="form-group">
+          <label for="companyName" class="form-label">
+            <span class="label-icon">🏢</span>
+            Nombre del Restobar
+          </label>
+          <input
+            type="text"
+            id="companyName"
+            formControlName="companyName"
+            class="form-control"
+            placeholder="Nombre de tu restobar"
+            [class.is-invalid]="submitted && f['companyName'].errors"
+          />
+          <div *ngIf="submitted && f['companyName'].errors" class="invalid-feedback">
+            <div *ngIf="f['companyName'].errors['required']">
+              El nombre de la empresa es requerido
+            </div>
+          </div>
+        </div>
+
+        <!-- RUC -->
+        <div class="form-group">
+          <label for="ruc" class="form-label">
+            <span class="label-icon">📄</span>
+            RUC
+          </label>
+          <input
+            type="text"
+            id="ruc"
+            formControlName="ruc"
+            class="form-control"
+            placeholder="11 dígitos"
+            maxlength="11"
+            [class.is-invalid]="submitted && f['ruc'].errors"
+          />
+          <div *ngIf="submitted && f['ruc'].errors" class="invalid-feedback">
+            <div *ngIf="f['ruc'].errors['required']">El RUC es requerido</div>
+            <div *ngIf="f['ruc'].errors['minlength'] || f['ruc'].errors['maxlength']">
+              El RUC debe tener 11 dígitos
+            </div>
+          </div>
+        </div>
+
+        <!-- Usuario -->
+        <div class="form-group">
+          <label for="username" class="form-label">
+            <span class="label-icon">👤</span>
+            Usuario
+          </label>
+          <input
+            type="text"
+            id="username"
+            formControlName="username"
+            class="form-control"
+            placeholder="Ingresa tu usuario"
+            [class.is-invalid]="submitted && f['username'].errors"
+          />
+          <div *ngIf="submitted && f['username'].errors" class="invalid-feedback">
+            <div *ngIf="f['username'].errors['required']">El usuario es requerido</div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email" class="form-label">
+            <span class="label-icon">📧</span>
+            Email Corporativo
+          </label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            class="form-control"
+            placeholder="empresa@restobar.com"
+            [class.is-invalid]="submitted && f['email'].errors"
+          />
+          <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+            <div *ngIf="f['email'].errors['required']">El email es requerido</div>
+            <div *ngIf="f['email'].errors['email']">Email inválido</div>
+          </div>
+        </div>
+
+        <!-- Teléfono -->
+        <div class="form-group">
+          <label for="phone" class="form-label">
+            <span class="label-icon">📱</span>
+            Teléfono
+          </label>
+          <input
+            type="tel"
+            id="phone"
+            formControlName="phone"
+            class="form-control"
+            placeholder="999 999 999"
+            [class.is-invalid]="submitted && f['phone'].errors"
+          />
+          <div *ngIf="submitted && f['phone'].errors" class="invalid-feedback">
+            <div *ngIf="f['phone'].errors['required']">El teléfono es requerido</div>
+          </div>
+        </div>
+
+        <!-- Dirección -->
+        <div class="form-group">
+          <label for="address" class="form-label">
+            <span class="label-icon">📍</span>
+            Dirección
+          </label>
+          <input
+            type="text"
+            id="address"
+            formControlName="address"
+            class="form-control"
+            placeholder="Dirección del local"
+            [class.is-invalid]="submitted && f['address'].errors"
+          />
+          <div *ngIf="submitted && f['address'].errors" class="invalid-feedback">
+            <div *ngIf="f['address'].errors['required']">La dirección es requerida</div>
+          </div>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="form-group">
+          <label for="password" class="form-label">
+            <span class="label-icon">🔒</span>
+            Contraseña
+          </label>
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            class="form-control"
+            placeholder="Mínimo 6 caracteres"
+            [class.is-invalid]="submitted && f['password'].errors"
+          />
+          <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+            <div *ngIf="f['password'].errors['required']">La contraseña es requerida</div>
+            <div *ngIf="f['password'].errors['minlength']">Mínimo 6 caracteres</div>
+          </div>
+        </div>
+
+        <!-- Confirmar Contraseña -->
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">
+            <span class="label-icon">🔒</span>
+            Confirmar Contraseña
+          </label>
+          <input
+            type="password"
+            id="confirmPassword"
+            formControlName="confirmPassword"
+            class="form-control"
+            placeholder="Repite tu contraseña"
+            [class.is-invalid]="submitted && f['confirmPassword'].errors"
+          />
+          <div *ngIf="submitted && f['confirmPassword'].errors" class="invalid-feedback">
+            <div *ngIf="f['confirmPassword'].errors['required']">Confirma tu contraseña</div>
+            <div *ngIf="f['confirmPassword'].errors['mustMatch']">Las contraseñas no coinciden</div>
+          </div>
+        </div>
+
+        <!-- Info de facturación -->
+        <div class="billing-info">
+          <h3>Facturación y pagos</h3>
+          <ul>
+            <li>✅ Tu primera empresa es totalmente <strong>GRATIS</strong>.</li>
+            <li>
+              💳 A partir de la <strong>segunda empresa</strong>, se generará una factura de
+              activación que deberás pagar para activarla.
+            </li>
+            <li>
+              🏬 Cada sucursal funciona en <strong>postpago mensual</strong> (S/20 al final de cada
+              mes).
+            </li>
+            <li>
+              ⏳ Tienes hasta el <strong>día 3</strong> de cada mes para pagar; el día 4 la cuenta
+              se <strong>bloquea</strong> automáticamente si no hay pago.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Mensaje de error general -->
+        <div *ngIf="error" class="alert alert-danger">
+          <span class="alert-icon">⚠️</span>
+          {{ error }}
+        </div>
+
+        <!-- Botón de submit -->
+        <button type="submit" class="btn btn-primary" [disabled]="loading">
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+          <span *ngIf="!loading">Registrar Empresa</span>
+          <span *ngIf="loading">Registrando empresa...</span>
+        </button>
+
+        <!-- Link a login -->
+        <div class="form-footer">
+          <p>
+            ¿Ya tienes cuenta?
+            <a (click)="goToLogin()" class="form-link" style="cursor: pointer"
+              >Inicia sesión aquí</a
+            >
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,126 @@
+<div class="company-login-container">
+  <div class="lines-container">
+    <div class="line line-1"></div>
+    <div class="line line-2"></div>
+    <div class="line line-3"></div>
+    <div class="line line-4"></div>
+    <div class="line line-5"></div>
+    <div class="line line-6"></div>
+    <div class="line line-7"></div>
+    <div class="line line-8"></div>
+  </div>
+  <div class="login-card">
+    <!-- Header -->
+    <div class="login-header">
+      <button class="back-button" (click)="goBack()" type="button">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+
+      <div class="logo-container">
+        <img
+          src="https://i.pinimg.com/1200x/8c/f5/ab/8cf5ab37d3ed04a5bdceae8aa8d967ea.jpg"
+          alt="XQ Asis Logo"
+          class="logo-img"
+        />
+      </div>
+
+      <h1 class="brand-name">XQ Asis</h1>
+      <h2 class="login-title">
+        <i class="fa-solid fa-building"></i>
+        Acceso para Empresas
+      </h2>
+      <p class="login-subtitle">Ingresa con el código de tu sucursal</p>
+    </div>
+
+    <!-- Formulario de Login -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <!-- Campo Código de Sucursal -->
+      <div class="form-group">
+        <label for="codigoSucursal" class="form-label">
+          <i class="fa-solid fa-building"></i>
+          Código de Sucursal
+        </label>
+        <input
+          type="text"
+          id="codigoSucursal"
+          formControlName="codigoSucursal"
+          class="form-control"
+          [class.is-invalid]="submitted && f['codigoSucursal'].errors"
+          placeholder="Ej: SUC001"
+          autocomplete="username"
+        />
+        <div *ngIf="submitted && f['codigoSucursal'].errors" class="invalid-feedback">
+          <div *ngIf="f['codigoSucursal'].errors['required']">
+            El código de sucursal es requerido
+          </div>
+          <div *ngIf="f['codigoSucursal'].errors['minlength']">
+            El código debe tener al menos 3 caracteres
+          </div>
+        </div>
+      </div>
+
+      <!-- Campo Contraseña -->
+      <div class="form-group">
+        <label for="password" class="form-label">
+          <i class="fa-solid fa-lock"></i>
+          Contraseña
+        </label>
+        <div class="password-input-wrapper">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            id="password"
+            formControlName="password"
+            class="form-control"
+            [class.is-invalid]="submitted && f['password'].errors"
+            placeholder="Ingresa tu contraseña"
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            class="toggle-password"
+            (click)="togglePassword()"
+            [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+          >
+            <i [class]="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+          </button>
+        </div>
+        <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+          <div *ngIf="f['password'].errors['required']">La contraseña es requerida</div>
+          <div *ngIf="f['password'].errors['minlength']">
+            La contraseña debe tener al menos 6 caracteres
+          </div>
+        </div>
+      </div>
+
+      <!-- Mensaje de Error -->
+      <div *ngIf="error" class="alert alert-danger" role="alert">
+        <i class="fa-solid fa-exclamation-circle"></i>
+        {{ error }}
+      </div>
+
+      <!-- Botón Submit -->
+      <button type="submit" class="btn-login" [disabled]="loading" [class.loading]="loading">
+        <span *ngIf="!loading">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          Iniciar Sesión
+        </span>
+        <span *ngIf="loading">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          Iniciando sesión...
+        </span>
+      </button>
+    </form>
+
+    <!-- Footer -->
+    <div class="login-footer">
+      <p class="help-text">
+        <i class="fa-solid fa-info-circle"></i>
+        ¿Necesitas ayuda? Contacta al administrador del sistema
+      </p>
+      <p class="info-text">
+        <i class="fa-solid fa-shield-halved"></i>
+        Acceso seguro y protegido
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,148 @@
+<div class="attendance-report">
+  <header class="report-header">
+    <div class="header-title">
+      <i class="fa-solid fa-chart-bar"></i>
+      <h1>Reporte de Asistencias</h1>
+    </div>
+    <p class="header-subtitle">Consulta el historial y estadísticas de asistencias</p>
+  </header>
+
+  <!-- Filtros -->
+  <section class="filters-section card">
+    <div class="filters-grid">
+      <div class="filter-group">
+        <label>Desde</label>
+        <input type="date" [(ngModel)]="fechaInicio" class="input-date" />
+      </div>
+      <div class="filter-group">
+        <label>Hasta</label>
+        <input type="date" [(ngModel)]="fechaFin" class="input-date" />
+      </div>
+      <div class="filter-group">
+        <label>Sucursal</label>
+        <select [(ngModel)]="idSucursal" class="input-select">
+          <option value="">Todas las sucursales</option>
+          <option *ngFor="let s of sucursales" [value]="s.id_sucursal">
+            {{ s.nombre_sucursal }}
+          </option>
+        </select>
+      </div>
+      <div class="filter-actions">
+        <button class="btn-primary" (click)="generarReporte()" [disabled]="loading">
+          <i class="fa-solid" [class.fa-sync]="!loading" [class.fa-spinner]="loading" [class.fa-spin]="loading"></i>
+          Generar Reporte
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Error -->
+  <div *ngIf="error" class="error-message">
+    <i class="fa-solid fa-exclamation-circle"></i>
+    {{ error }}
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-state">
+    <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+    <p>Generando reporte...</p>
+  </div>
+
+  <!-- Reporte -->
+  <ng-container *ngIf="reporte && !loading">
+    <!-- Estadísticas -->
+    <section class="stats-section">
+      <div class="stat-card teal">
+        <div class="stat-icon">
+          <i class="fa-solid fa-calendar-check"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value">{{ reporte.estadisticas.totalDiasTrabajados }}</span>
+          <span class="stat-label">Días Trabajados</span>
+        </div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-icon">
+          <i class="fa-solid fa-check-circle"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value">{{ reporte.estadisticas.porcentajePuntualidad }}%</span>
+          <span class="stat-label">Puntualidad</span>
+        </div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-icon">
+          <i class="fa-solid fa-clock"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value">{{ reporte.estadisticas.diasTardanza }}</span>
+          <span class="stat-label">Días con Tardanza</span>
+        </div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-icon">
+          <i class="fa-solid fa-hourglass-half"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value">{{ formatHoras(reporte.estadisticas.totalHorasTrabajadas) }}</span>
+          <span class="stat-label">Horas Totales</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla de Empleados -->
+    <section class="table-section card">
+      <div class="table-header">
+        <h2><i class="fa-solid fa-users"></i> Detalle por Usuario</h2>
+        <span class="badge">{{ reporte.empleados.length }} usuarios</span>
+      </div>
+
+      <div class="table-container" *ngIf="reporte.empleados.length > 0">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Cargo</th>
+              <th>Sucursal</th>
+              <th>Días</th>
+              <th>Puntuales</th>
+              <th>Tardanzas</th>
+              <th>Horas</th>
+              <th>%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let emp of reporte.empleados">
+              <td class="user-cell">
+                <div class="user-avatar">
+                  <img *ngIf="emp.foto_url" [src]="emp.foto_url" [alt]="emp.nombre" />
+                  <i *ngIf="!emp.foto_url" class="fa-solid fa-user"></i>
+                </div>
+                <div class="user-info">
+                  <span class="user-name">{{ emp.nombre }}</span>
+                  <span class="user-code">{{ emp.codigo }}</span>
+                </div>
+              </td>
+              <td>{{ emp.cargo }}</td>
+              <td>{{ emp.sucursal }}</td>
+              <td class="center">{{ emp.diasTrabajados }}</td>
+              <td class="center positive">{{ emp.diasPuntual }}</td>
+              <td class="center" [class.negative]="emp.diasTardanza > 0">{{ emp.diasTardanza }}</td>
+              <td class="center">{{ formatHoras(emp.horasTrabajadas) }}</td>
+              <td class="center">
+                <span class="badge-pct" [class]="getEstadoClass(emp.porcentajePuntualidad)">
+                  {{ emp.porcentajePuntualidad }}%
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="reporte.empleados.length === 0" class="empty-state">
+        <i class="fa-solid fa-inbox fa-2x"></i>
+        <p>No hay registros de asistencia en este período</p>
+      </div>
+    </section>
+  </ng-container>
+</div>

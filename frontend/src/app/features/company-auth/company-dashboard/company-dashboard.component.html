@@ -1,0 +1,189 @@
+<div class="company-dashboard">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="header-left">
+        <div class="logo">
+          <img
+            src="https://i.pinimg.com/1200x/8c/f5/ab/8cf5ab37d3ed04a5bdceae8aa8d967ea.jpg"
+            alt="XQ Asis Logo"
+          />
+        </div>
+        <div class="brand">
+          <h1>XQ Asis</h1>
+          <span class="badge-company">
+            <i class="fa-solid fa-building"></i>
+            Panel de Empresa
+          </span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="company-info" *ngIf="company">
+          <div class="company-name">
+            <i class="fa-solid fa-building"></i>
+            {{ company.nombreSucursal }}
+          </div>
+          <div class="company-code">{{ company.codigoSucursal }}</div>
+          <span class="badge-matrix" *ngIf="company.esMatriz">
+            <i class="fa-solid fa-star"></i>
+            Matriz
+          </span>
+        </div>
+
+        <button class="btn-logout" (click)="logout()">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          Cerrar Sesión
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+    </div>
+    <p>Cargando información de la empresa...</p>
+  </div>
+
+  <!-- Main Content -->
+  <main class="dashboard-content" *ngIf="!loading && company">
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+      <div class="welcome-card">
+        <div class="welcome-icon">
+          <i class="fa-solid fa-hand-wave"></i>
+        </div>
+        <div class="welcome-text">
+          <h2>¡Bienvenido a {{ company.nombreSucursal }}!</h2>
+          <p>Gestiona tu restobar, empleados y visualiza estadísticas en tiempo real</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Company Info Cards -->
+    <section class="info-cards">
+      <div class="info-card">
+        <div class="card-icon blue">
+          <i class="fa-solid fa-building"></i>
+        </div>
+        <div class="card-content">
+          <h3>Información de Sucursal</h3>
+          <div class="info-list">
+            <div class="info-item">
+              <span class="label">Código:</span>
+              <span class="value">{{ company.codigoSucursal }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Nombre:</span>
+              <span class="value">{{ company.nombreSucursal }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Email:</span>
+              <span class="value">{{ company.emailSucursal }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Estado:</span>
+              <span class="badge" [class.active]="company.estadoSucursal === 'activa'">
+                {{ company.estadoSucursal }}
+              </span>
+            </div>
+            <div class="info-item" *ngIf="company.telefono">
+              <span class="label">Teléfono:</span>
+              <span class="value">{{ company.telefono }}</span>
+            </div>
+            <div class="info-item" *ngIf="company.direccion">
+              <span class="label">Dirección:</span>
+              <span class="value">{{ company.direccion }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="card-icon green">
+          <i class="fa-solid fa-chart-line"></i>
+        </div>
+        <div class="card-content">
+          <h3>Accesos Rápidos</h3>
+          <div class="quick-actions">
+            <button class="action-btn" disabled>
+              <i class="fa-solid fa-users"></i>
+              <span>Gestionar Empleados</span>
+              <small>(Próximamente)</small>
+            </button>
+            <button class="action-btn" disabled>
+              <i class="fa-solid fa-clock"></i>
+              <span>Ver Horarios</span>
+              <small>(Próximamente)</small>
+            </button>
+            <button class="action-btn" disabled>
+              <i class="fa-solid fa-chart-bar"></i>
+              <span>Reportes</span>
+              <small>(Próximamente)</small>
+            </button>
+            <button class="action-btn" disabled>
+              <i class="fa-solid fa-cog"></i>
+              <span>Configuración</span>
+              <small>(Próximamente)</small>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <h2>
+        <i class="fa-solid fa-chart-pie"></i>
+        Estadísticas
+      </h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon purple">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Empleados Activos</h3>
+            <p class="stat-value">0</p>
+            <span class="stat-label">Total registrados</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Asistencias Hoy</h3>
+            <p class="stat-value">0</p>
+            <span class="stat-label">Registros del día</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon teal">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Horas Trabajadas</h3>
+            <p class="stat-value">0h</p>
+            <span class="stat-label">Esta semana</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon pink">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Rendimiento</h3>
+            <p class="stat-value">100%</p>
+            <span class="stat-label">Este mes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

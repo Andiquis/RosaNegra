@@ -1,0 +1,148 @@
+<div class="solicitud-container">
+  <div class="solicitud-card">
+    <!-- Header -->
+    <div class="card-header">
+      <div class="header-content">
+        <i class="fas fa-building"></i>
+        <div>
+          <h1 class="title">Únete a una Sucursal</h1>
+          <p class="subtitle">Solicita unirte al equipo de trabajo</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alertas -->
+    @if (successMessage()) {
+    <div class="alert alert-success">
+      <i class="fas fa-check-circle"></i>
+      <span>{{ successMessage() }}</span>
+    </div>
+    } @if (errorMessage()) {
+    <div class="alert alert-error">
+      <i class="fas fa-exclamation-circle"></i>
+      <span>{{ errorMessage() }}</span>
+    </div>
+    }
+
+    <!-- Opciones de Autenticación (si no está logueado) -->
+    @if (!isAuthenticated() && showAuthOptions()) {
+    <div class="auth-required">
+      <div class="auth-icon">
+        <i class="fas fa-user-lock"></i>
+      </div>
+      <h3>Autenticación Requerida</h3>
+      <p>Para enviar una solicitud debes iniciar sesión o crear una cuenta</p>
+
+      <div class="auth-buttons">
+        <button type="button" class="btn btn-primary" (click)="goToLogin()">
+          <i class="fas fa-sign-in-alt"></i>
+          Iniciar Sesión
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="goToRegister()">
+          <i class="fas fa-user-plus"></i>
+          Crear Cuenta
+        </button>
+      </div>
+
+      <p class="auth-note">
+        <i class="fas fa-info-circle"></i>
+        Tus datos se guardarán y podrás completar la solicitud después de autenticarte
+      </p>
+    </div>
+    }
+
+    <!-- Formulario de Solicitud -->
+    @if (isAuthenticated()) {
+    <form [formGroup]="solicitudForm" (ngSubmit)="onSubmit()" class="solicitud-form">
+      <!-- Código de Sucursal -->
+      <div class="form-group">
+        <label for="codigo_sucursal" class="form-label">
+          <i class="fas fa-barcode"></i>
+          Código de Sucursal <span class="required">*</span>
+        </label>
+        <input
+          type="text"
+          id="codigo_sucursal"
+          formControlName="codigo_sucursal"
+          class="form-input"
+          placeholder="Ej: SUC-001"
+          maxlength="20"
+          [class.is-invalid]="codigoSucursal?.invalid && codigoSucursal?.touched"
+        />
+        <small class="form-help"> Ingresa el código de la sucursal a la que deseas unirte </small>
+        @if (codigoSucursal?.invalid && codigoSucursal?.touched) {
+        <div class="error-message">
+          @if (codigoSucursal?.errors?.['required']) {
+          <span>El código de sucursal es obligatorio</span>
+          } @if (codigoSucursal?.errors?.['maxlength']) {
+          <span>El código no puede superar los 20 caracteres</span>
+          }
+        </div>
+        }
+      </div>
+
+      <!-- Mensaje Opcional -->
+      <div class="form-group">
+        <label for="mensaje_usuario" class="form-label">
+          <i class="fas fa-comment-alt"></i>
+          Mensaje para el administrador <span class="optional">(Opcional)</span>
+        </label>
+        <textarea
+          id="mensaje_usuario"
+          formControlName="mensaje_usuario"
+          class="form-textarea"
+          placeholder="Cuéntanos sobre tu experiencia y por qué quieres unirte..."
+          rows="5"
+          maxlength="500"
+          [class.is-invalid]="mensajeUsuario?.invalid && mensajeUsuario?.touched"
+        ></textarea>
+        <small class="form-help"> {{ mensajeUsuario?.value?.length || 0 }} / 500 caracteres </small>
+        @if (mensajeUsuario?.invalid && mensajeUsuario?.touched) {
+        <div class="error-message">
+          @if (mensajeUsuario?.errors?.['maxlength']) {
+          <span>El mensaje no puede superar los 500 caracteres</span>
+          }
+        </div>
+        }
+      </div>
+
+      <!-- Información -->
+      <div class="info-box">
+        <i class="fas fa-info-circle"></i>
+        <div class="info-content">
+          <strong>¿Qué sucede después?</strong>
+          <ul>
+            <li>Tu solicitud será revisada por el administrador de la sucursal</li>
+            <li>Recibirás una notificación con la respuesta</li>
+            <li>Si es aprobada, podrás acceder a las funciones del personal</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Botones de Acción -->
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn-outline"
+          routerLink="/solicitudes/mis-solicitudes"
+          [disabled]="isLoading()"
+        >
+          <i class="fas fa-list"></i>
+          Ver Mis Solicitudes
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="solicitudForm.invalid || isLoading()"
+        >
+          @if (isLoading()) {
+          <i class="fas fa-spinner fa-spin"></i>
+          Enviando... } @else {
+          <i class="fas fa-paper-plane"></i>
+          Enviar Solicitud }
+        </button>
+      </div>
+    </form>
+    }
+  </div>
+</div>

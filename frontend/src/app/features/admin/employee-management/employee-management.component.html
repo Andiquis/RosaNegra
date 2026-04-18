@@ -1,0 +1,260 @@
+<div class="employee-management">
+  <!-- Header -->
+  <header class="page-header">
+    <div class="header-content">
+      <div class="title-section">
+        <h1 class="page-title">
+          <i class="fa-solid fa-user-tie"></i>
+          Gestión de Empleados
+        </h1>
+        <p class="page-subtitle">
+          Administra las solicitudes de ingreso a las sucursales y genera enlaces de invitación
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Estadísticas -->
+  <section class="stats-grid">
+    <div class="stat-card blue">
+      <div class="stat-icon">
+        <i class="fa-solid fa-clipboard-list"></i>
+      </div>
+      <div class="stat-content">
+        <h3 class="stat-value">{{ stats.total }}</h3>
+        <p class="stat-label">Total Solicitudes</p>
+      </div>
+    </div>
+
+    <div class="stat-card warning">
+      <div class="stat-icon">
+        <i class="fa-solid fa-clock"></i>
+      </div>
+      <div class="stat-content">
+        <h3 class="stat-value">{{ stats.pendientes }}</h3>
+        <p class="stat-label">Pendientes</p>
+      </div>
+    </div>
+
+    <div class="stat-card success">
+      <div class="stat-icon">
+        <i class="fa-solid fa-check-circle"></i>
+      </div>
+      <div class="stat-content">
+        <h3 class="stat-value">{{ stats.aprobadas }}</h3>
+        <p class="stat-label">Aprobadas</p>
+      </div>
+    </div>
+
+    <div class="stat-card danger">
+      <div class="stat-icon">
+        <i class="fa-solid fa-times-circle"></i>
+      </div>
+      <div class="stat-content">
+        <h3 class="stat-value">{{ stats.rechazadas }}</h3>
+        <p class="stat-label">Rechazadas</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enlaces de Invitación -->
+  <section class="invitation-links-section card">
+    <div class="card-header">
+      <h2 class="card-title">
+        <i class="fa-solid fa-link"></i>
+        Enlaces de Invitación
+      </h2>
+    </div>
+    <div class="card-body">
+      <p class="help-text">
+        <i class="fa-solid fa-info-circle"></i>
+        Comparte estos enlaces con los usuarios para que puedan solicitar unirse a una sucursal.
+        Solo necesitan el código de la sucursal.
+      </p>
+      <div class="link-actions">
+        <a [routerLink]="['/solicitudes/crear']" class="btn-primary">
+          <i class="fa-solid fa-plus"></i>
+          Ir al formulario de solicitud
+        </a>
+        <button class="btn-secondary" (click)="copiarEnlaceInvitacion('EJEMPLO')">
+          <i class="fa-solid fa-copy"></i>
+          Copiar enlace base
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filtros y búsqueda -->
+  <section class="filters-section">
+    <div class="filter-tabs">
+      <button
+        [class.active]="filtroEstado === 'todas'"
+        (click)="setFiltroEstado('todas')"
+        class="filter-tab"
+      >
+        <i class="fa-solid fa-list"></i>
+        Todas
+      </button>
+      <button
+        [class.active]="filtroEstado === 'pendiente'"
+        (click)="setFiltroEstado('pendiente')"
+        class="filter-tab warning"
+      >
+        <i class="fa-solid fa-clock"></i>
+        Pendientes ({{ stats.pendientes }})
+      </button>
+      <button
+        [class.active]="filtroEstado === 'aprobada'"
+        (click)="setFiltroEstado('aprobada')"
+        class="filter-tab success"
+      >
+        <i class="fa-solid fa-check-circle"></i>
+        Aprobadas ({{ stats.aprobadas }})
+      </button>
+      <button
+        [class.active]="filtroEstado === 'rechazada'"
+        (click)="setFiltroEstado('rechazada')"
+        class="filter-tab danger"
+      >
+        <i class="fa-solid fa-times-circle"></i>
+        Rechazadas ({{ stats.rechazadas }})
+      </button>
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-search"></i>
+      <input
+        type="text"
+        placeholder="Buscar por usuario, empresa o sucursal..."
+        [(ngModel)]="searchTerm"
+      />
+    </div>
+  </section>
+
+  <!-- Loader -->
+  @if (loading) {
+  <div class="loader-container">
+    <div class="spinner"></div>
+    <p>Cargando solicitudes...</p>
+  </div>
+  }
+
+  <!-- Error -->
+  @if (error) {
+  <div class="error-message">
+    <i class="fa-solid fa-exclamation-triangle"></i>
+    <p>{{ error }}</p>
+    <button class="btn-primary" (click)="cargarSolicitudes()">
+      <i class="fa-solid fa-refresh"></i>
+      Reintentar
+    </button>
+  </div>
+  }
+
+  <!-- Lista de solicitudes -->
+  @if (!loading && !error && solicitudesFiltradas.length > 0) {
+  <section class="solicitudes-grid">
+    @for (solicitud of solicitudesFiltradas; track solicitud.id_solicitud) {
+    <div class="solicitud-card">
+      <div class="card-header">
+        <div class="user-info">
+          <div class="avatar">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="user-details">
+            <h3 class="user-name">{{ solicitud.nombre_user || 'Usuario' }}</h3>
+            <p class="user-email">{{ solicitud.email_user }}</p>
+          </div>
+        </div>
+        <span [class]="'badge ' + getEstadoBadgeClass(solicitud.estado)">
+          {{ getEstadoLabel(solicitud.estado) }}
+        </span>
+      </div>
+
+      <div class="card-body">
+        <div class="info-row">
+          <i class="fa-solid fa-building"></i>
+          <div class="info-content">
+            <span class="label">Empresa:</span>
+            <span class="value">{{ solicitud.nombre_empresa }}</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <i class="fa-solid fa-store"></i>
+          <div class="info-content">
+            <span class="label">Sucursal:</span>
+            <span class="value">{{ solicitud.nombre_sucursal }}</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <i class="fa-solid fa-map-marker-alt"></i>
+          <div class="info-content">
+            <span class="label">Ubicación:</span>
+            <span class="value">{{ solicitud.ciudad_sucursal || 'N/A' }}</span>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <i class="fa-solid fa-key"></i>
+          <div class="info-content">
+            <span class="label">Código:</span>
+            <span class="value code">{{ solicitud.codigo_sucursal }}</span>
+            <button
+              class="btn-icon"
+              (click)="copiarCodigoInvitacion(solicitud.codigo_sucursal)"
+              title="Copiar código"
+            >
+              <i class="fa-solid fa-copy"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <i class="fa-solid fa-calendar"></i>
+          <div class="info-content">
+            <span class="label">Fecha:</span>
+            <span class="value">{{ formatearFecha(solicitud.fecha_solicitud) }}</span>
+          </div>
+        </div>
+
+        @if (solicitud.mensaje_usuario) {
+        <div class="message-box">
+          <i class="fa-solid fa-comment"></i>
+          <p>{{ solicitud.mensaje_usuario }}</p>
+        </div>
+        } @if (solicitud.motivo_rechazo) {
+        <div class="rejection-reason">
+          <i class="fa-solid fa-info-circle"></i>
+          <p><strong>Motivo:</strong> {{ solicitud.motivo_rechazo }}</p>
+        </div>
+        }
+      </div>
+
+      @if (solicitud.estado === 'pendiente') {
+      <div class="card-actions">
+        <button class="btn-success" (click)="aprobarSolicitud(solicitud.id_solicitud)">
+          <i class="fa-solid fa-check"></i>
+          Aprobar
+        </button>
+        <button class="btn-danger" (click)="rechazarSolicitud(solicitud.id_solicitud)">
+          <i class="fa-solid fa-times"></i>
+          Rechazar
+        </button>
+      </div>
+      }
+    </div>
+    }
+  </section>
+  }
+
+  <!-- Empty state -->
+  @if (!loading && !error && solicitudesFiltradas.length === 0) {
+  <div class="empty-state">
+    <i class="fa-solid fa-inbox fa-4x"></i>
+    <h3>No hay solicitudes</h3>
+    <p>No se encontraron solicitudes con los filtros aplicados</p>
+  </div>
+  }
+</div>

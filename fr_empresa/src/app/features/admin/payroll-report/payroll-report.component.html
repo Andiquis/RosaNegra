@@ -1,0 +1,179 @@
+<div class="payroll-report">
+  <header class="report-header">
+    <div class="header-title">
+      <i class="fa-solid fa-money-bill-wave"></i>
+      <h1>Reporte de Pagos</h1>
+    </div>
+    <p class="header-subtitle">Pago proporcional a días trabajados (Legislación peruana - 48h semanales)</p>
+  </header>
+
+  <!-- Filtros -->
+  <section class="filters-section card">
+    <div class="filters-grid">
+      <div class="filter-group">
+        <label>Mes</label>
+        <select [(ngModel)]="mes" class="input-select">
+          <option *ngFor="let m of meses" [value]="m.id">{{ m.nombre }}</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Año</label>
+        <select [(ngModel)]="anio" class="input-select">
+          <option *ngFor="let a of anios" [value]="a">{{ a }}</option>
+        </select>
+      </div>
+      <div class="filter-actions">
+        <button class="btn-primary" (click)="generarReporte()" [disabled]="loading">
+          <i class="fa-solid" [class.fa-sync]="!loading" [class.fa-spinner]="loading" [class.fa-spin]="loading"></i>
+          Calcular Planilla
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Error -->
+  <div *ngIf="error" class="error-message">
+    <i class="fa-solid fa-exclamation-circle"></i>
+    {{ error }}
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-state">
+    <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+    <p>Calculando planilla...</p>
+  </div>
+
+  <!-- Reporte -->
+  <ng-container *ngIf="reporte && !loading">
+    <!-- Información del Periodo -->
+    <section class="period-info card">
+      <div class="period-header">
+        <h2>
+          <i class="fa-solid fa-calendar"></i>
+          Planilla {{ reporte.periodo.nombreMes }} {{ reporte.periodo.anio }}
+        </h2>
+        <span class="days-badge">{{ reporte.periodo.diasLaborablesEsperados }} días laborables</span>
+      </div>
+      
+      <!-- Reglas aplicadas -->
+      <div class="rules-info" *ngIf="reporte.reglas">
+        <span class="rule-item">
+          <i class="fa-solid fa-clock"></i> Tolerancia: {{ reporte.reglas.toleranciaMinutos }} min
+        </span>
+        <span class="rule-item">
+          <i class="fa-solid fa-plus"></i> H.Extra: +{{ reporte.reglas.porcentajeHoraExtra }}%
+        </span>
+        <span class="rule-item">
+          <i class="fa-solid fa-calculator"></i> Pago = Días trabajados × Valor día
+        </span>
+      </div>
+    </section>
+
+    <!-- Resumen General -->
+    <section class="summary-section">
+      <div class="summary-card base">
+        <div class="summary-icon"><i class="fa-solid fa-calendar-check"></i></div>
+        <div class="summary-content">
+          <span class="summary-label">Pago por Horas</span>
+          <span class="summary-value">{{ formatCurrency(reporte.resumen.totalPagoHoras, reporte.resumen.moneda) }}</span>
+        </div>
+      </div>
+      <div class="summary-card deductions">
+        <div class="summary-icon"><i class="fa-solid fa-minus-circle"></i></div>
+        <div class="summary-content">
+          <span class="summary-label">Descuentos</span>
+          <span class="summary-value negative">-{{ formatCurrency(reporte.resumen.totalDescuentos, reporte.resumen.moneda) }}</span>
+        </div>
+      </div>
+      <div class="summary-card extras">
+        <div class="summary-icon"><i class="fa-solid fa-plus-circle"></i></div>
+        <div class="summary-content">
+          <span class="summary-label">Horas Extra</span>
+          <span class="summary-value positive">+{{ formatCurrency(reporte.resumen.totalHorasExtra, reporte.resumen.moneda) }}</span>
+        </div>
+      </div>
+      <div class="summary-card total">
+        <div class="summary-icon"><i class="fa-solid fa-wallet"></i></div>
+        <div class="summary-content">
+          <span class="summary-label">Total Planilla</span>
+          <span class="summary-value">{{ formatCurrency(reporte.resumen.totalPlanilla, reporte.resumen.moneda) }}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla de Empleados -->
+    <section class="table-section card">
+      <div class="table-header">
+        <h2><i class="fa-solid fa-users"></i> Detalle por Empleado</h2>
+        <span class="badge">{{ reporte.resumen.totalEmpleados }} empleado(s)</span>
+      </div>
+
+      <div class="table-container" *ngIf="reporte.empleados.length > 0">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Empleado</th>
+              <th>Cargo</th>
+              <th>Sueldo Base</th>
+              <th>Días Trabajados</th>
+              <th>Pago Horas</th>
+              <th>Tardanzas</th>
+              <th>H.Extra</th>
+              <th>Total a Pagar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let emp of reporte.empleados">
+              <td class="user-cell">
+                <div class="user-avatar">
+                  <img *ngIf="emp.foto_url" [src]="emp.foto_url" [alt]="emp.nombre" />
+                  <i *ngIf="!emp.foto_url" class="fa-solid fa-user"></i>
+                </div>
+                <div class="user-info">
+                  <span class="user-name">{{ emp.nombre }}</span>
+                  <span class="user-code">{{ emp.codigo }}</span>
+                </div>
+              </td>
+              <td>{{ emp.cargo }}</td>
+              <td>
+                {{ formatCurrency(emp.salarioBase, emp.moneda) }}
+                <span class="detail-small">({{ formatCurrency(emp.valorDia, emp.moneda) }}/día)</span>
+              </td>
+              <td class="center">
+                <span class="days-count">{{ emp.diasTrabajados }}/{{ emp.diasLaborablesEsperados }}</span>
+                <span class="days-hours">{{ emp.horasTrabajadas }}h trabajadas</span>
+              </td>
+              <td class="center">
+                {{ formatCurrency(emp.pagoBaseHoras, emp.moneda) }}
+              </td>
+              <td class="center">
+                <span [class.negative]="emp.minutosTardanza > 0">{{ emp.minutosTardanza }} min</span>
+                <span class="discount-detail" *ngIf="parseFloat(emp.descuentoTardanza) > 0">
+                  -{{ formatCurrency(emp.descuentoTardanza, emp.moneda) }}
+                </span>
+              </td>
+              <td class="center">
+                <span [class.positive]="parseFloat(emp.horasExtra) > 0">{{ emp.horasExtra }}h</span>
+                <span class="bonus-detail" *ngIf="parseFloat(emp.pagoHorasExtra) > 0">
+                  +{{ formatCurrency(emp.pagoHorasExtra, emp.moneda) }}
+                </span>
+              </td>
+              <td class="center total-cell">{{ formatCurrency(emp.totalPagar, emp.moneda) }}</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td colspan="7" class="text-right">Total Planilla:</td>
+              <td class="total-cell">{{ formatCurrency(reporte.resumen.totalPlanilla, reporte.resumen.moneda) }}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div *ngIf="reporte.empleados.length === 0" class="empty-state">
+        <i class="fa-solid fa-inbox fa-2x"></i>
+        <p>No hay empleados con registros en este período</p>
+      </div>
+    </section>
+  </ng-container>
+</div>

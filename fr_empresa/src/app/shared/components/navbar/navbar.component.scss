@@ -1,0 +1,65 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #333;
+  color: white;
+
+  &-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  &-logo {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+
+    &:hover {
+      color: #ff6b9d;
+    }
+  }
+
+  &-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+
+    li {
+      a,
+      button {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        font-family: inherit;
+
+        &:hover {
+          color: #ff6b9d;
+        }
+
+        &.active {
+          color: #ff6b9d;
+          border-bottom: 2px solid #ff6b9d;
+        }
+      }
+
+      .btn-logout {
+        padding: 0.5rem 1rem;
+        background-color: #ff6b9d;
+        border-radius: 4px;
+
+        &:hover {
+          background-color: #ff4081;
+          color: white;
+        }
+      }
+    }
+  }
+}

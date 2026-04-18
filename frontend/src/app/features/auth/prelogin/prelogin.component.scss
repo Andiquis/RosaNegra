@@ -1,0 +1,17 @@
+// Importar estilos del login que contienen los estilos del selector
+@use '../login/login.component.scss';
+
+.company-icon {
+  color: #32cd32 !important;
+  filter: none !important;
+}
+.company-icon i {
+  color: #32cd32 !important;
+  text-shadow: none !important;
+}
+::ng-deep .user-type-card .company-icon,
+::ng-deep .user-type-card .company-icon i.fa-building {
+  color: #32cd32 !important;
+  filter: none !important;
+  text-shadow: none !important;
+}

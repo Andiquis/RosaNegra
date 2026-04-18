@@ -1,0 +1,591 @@
+// Variables - Tema Verde Profesional
+$soft-green: #00c853;
+$light-green: #00e676;
+$dark-bg: #0a0a0a;
+$card-bg: rgba(18, 18, 18, 0.95);
+$border-color: rgba(0, 200, 83, 0.25);
+
+.approve-container {
+  min-height: 100vh;
+  background: $dark-bg;
+  padding: 2rem;
+  position: relative;
+
+  // Loading State
+  .loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    color: $soft-green;
+
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(0, 200, 83, 0.2);
+      border-top-color: $soft-green;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 1.5rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  // Error State
+  .error-state {
+    max-width: 600px;
+    margin: 4rem auto;
+    text-align: center;
+    background: $card-bg;
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 68, 68, 0.3);
+
+    .error-icon {
+      font-size: 4rem;
+      color: #ff4444;
+      margin-bottom: 1.5rem;
+      animation: shake 0.5s;
+    }
+
+    h2 {
+      color: #ff4444;
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+    }
+
+    .error-message {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+  }
+
+  // Success Overlay
+  .success-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s;
+
+    .success-card {
+      background: $card-bg;
+      padding: 3rem 2.5rem;
+      border-radius: 24px;
+      text-align: center;
+      max-width: 500px;
+      border: 2px solid $soft-green;
+      box-shadow: 0 0 40px rgba(0, 200, 83, 0.4);
+
+      .success-icon {
+        font-size: 5rem;
+        color: $soft-green;
+        margin-bottom: 1.5rem;
+        animation: scaleIn 0.5s;
+      }
+
+      h2 {
+        color: $soft-green;
+        margin-bottom: 1rem;
+        font-size: 2rem;
+      }
+
+      .success-message {
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+      }
+
+      .redirect-info {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        color: rgba(0, 200, 83, 0.7);
+        font-size: 0.95rem;
+
+        .spinner-small {
+          width: 20px;
+          height: 20px;
+          border: 2px solid rgba(0, 200, 83, 0.3);
+          border-top-color: $soft-green;
+          border-radius: 50%;
+          animation: spin 1s linear infinite;
+        }
+      }
+    }
+  }
+
+  // Request Content
+  .request-content {
+    max-width: 900px;
+    margin: 0 auto;
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+
+      .back-button {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: rgba(0, 200, 83, 0.1);
+        border: 2px solid $border-color;
+        color: $soft-green;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        i {
+          font-size: 1.2rem;
+        }
+
+        &:hover {
+          background: rgba(0, 200, 83, 0.2);
+          border-color: $soft-green;
+          transform: scale(1.05);
+        }
+      }
+
+      .header-text {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        .icon-wrapper {
+          width: 60px;
+          height: 60px;
+          background: linear-gradient(135deg, rgba(0, 200, 83, 0.2), rgba(0, 168, 68, 0.2));
+          border-radius: 16px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: 2px solid $border-color;
+
+          i {
+            font-size: 2rem;
+            color: $soft-green;
+          }
+        }
+
+        h1 {
+          color: $soft-green;
+          font-size: 2rem;
+          margin: 0;
+        }
+
+        .subtitle {
+          color: rgba(255, 255, 255, 0.6);
+          margin: 0.25rem 0 0 0;
+          font-size: 1rem;
+        }
+      }
+
+      .status-badge {
+        padding: 0.6rem 1.2rem;
+        border-radius: 12px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+
+        &.badge-pending {
+          background: rgba(255, 193, 7, 0.2);
+          color: #ffc107;
+          border: 2px solid rgba(255, 193, 7, 0.4);
+        }
+
+        &.badge-approved {
+          background: rgba(0, 200, 83, 0.2);
+          color: $soft-green;
+          border: 2px solid $border-color;
+        }
+
+        &.badge-rejected {
+          background: rgba(255, 68, 68, 0.2);
+          color: #ff4444;
+          border: 2px solid rgba(255, 68, 68, 0.4);
+        }
+      }
+    }
+
+    .info-card {
+      background: $card-bg;
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid $border-color;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 32px rgba(0, 200, 83, 0.1);
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid $border-color;
+
+        i {
+          font-size: 1.5rem;
+          color: $soft-green;
+        }
+
+        h2 {
+          color: $soft-green;
+          font-size: 1.4rem;
+          margin: 0;
+        }
+      }
+
+      .user-details {
+        display: grid;
+        gap: 1.5rem;
+
+        .detail-group {
+          display: grid;
+          gap: 1rem;
+
+          .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            border: 1px solid rgba(0, 200, 83, 0.15);
+
+            .label {
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              color: rgba(0, 200, 83, 0.8);
+              font-weight: 600;
+              font-size: 0.95rem;
+
+              i {
+                color: $soft-green;
+              }
+            }
+
+            .value {
+              color: rgba(255, 255, 255, 0.9);
+              font-weight: 500;
+            }
+          }
+        }
+      }
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .info-message {
+      background: rgba(0, 200, 83, 0.1);
+      border: 1px solid $border-color;
+      padding: 1.5rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: rgba(0, 200, 83, 0.9);
+
+      i {
+        font-size: 1.5rem;
+        color: $soft-green;
+      }
+
+      p {
+        margin: 0;
+        font-size: 1rem;
+      }
+    }
+  }
+
+  // Buttons
+  .btn {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    &.btn-approve,
+    &.btn-primary {
+      background: linear-gradient(135deg, #00a844, $soft-green);
+      color: white;
+      border: 2px solid $border-color;
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 200, 83, 0.4);
+      }
+    }
+
+    &.btn-reject,
+    &.btn-danger {
+      background: linear-gradient(135deg, #d32f2f, #f44336);
+      color: white;
+      border: 2px solid rgba(255, 68, 68, 0.4);
+
+      &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(255, 68, 68, 0.4);
+      }
+    }
+
+    &.btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+
+      &:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+    }
+  }
+
+  // Modals
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s;
+
+    .modal-content {
+      background: $card-bg;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 90%;
+      border: 2px solid $border-color;
+      box-shadow: 0 20px 60px rgba(0, 200, 83, 0.3);
+      animation: slideUp 0.3s;
+
+      .modal-header {
+        padding: 2rem 2rem 1rem;
+        text-align: center;
+
+        .modal-icon {
+          font-size: 4rem;
+          margin-bottom: 1rem;
+
+          &.approve-icon {
+            color: $soft-green;
+          }
+
+          &.reject-icon {
+            color: #ff4444;
+          }
+        }
+
+        h2 {
+          color: white;
+          margin: 0;
+          font-size: 1.6rem;
+        }
+      }
+
+      .modal-body {
+        padding: 1.5rem 2rem;
+
+        .confirm-text {
+          color: rgba(255, 255, 255, 0.8);
+          margin-bottom: 1.5rem;
+          font-size: 1.05rem;
+        }
+
+        .info-box {
+          background: rgba(0, 200, 83, 0.1);
+          border: 1px solid $border-color;
+          padding: 1rem;
+          border-radius: 12px;
+
+          p {
+            margin: 0.5rem 0;
+            color: rgba(255, 255, 255, 0.9);
+
+            &.small-text {
+              font-size: 0.9rem;
+              color: rgba(255, 255, 255, 0.6);
+            }
+          }
+
+          strong {
+            color: $soft-green;
+          }
+        }
+
+        .motivo-textarea {
+          width: 100%;
+          min-height: 120px;
+          padding: 1rem;
+          background: rgba(0, 0, 0, 0.4);
+          border: 2px solid $border-color;
+          border-radius: 12px;
+          color: white;
+          font-size: 1rem;
+          resize: vertical;
+
+          &::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+          }
+
+          &:focus {
+            outline: none;
+            border-color: $soft-green;
+            box-shadow: 0 0 0 4px rgba(0, 200, 83, 0.1);
+          }
+        }
+      }
+
+      .modal-footer {
+        padding: 1rem 2rem 2rem;
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+      }
+    }
+  }
+}
+
+// Animations
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-10px);
+  }
+  75% {
+    transform: translateX(10px);
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .approve-container {
+    padding: 1rem;
+
+    .request-content {
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+
+        .header-text {
+          width: 100%;
+
+          .icon-wrapper {
+            width: 50px;
+            height: 50px;
+
+            i {
+              font-size: 1.5rem;
+            }
+          }
+
+          h1 {
+            font-size: 1.5rem;
+          }
+        }
+
+        .status-badge {
+          align-self: flex-start;
+        }
+      }
+
+      .info-card {
+        padding: 1.5rem;
+
+        .user-details .detail-group .detail-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.5rem;
+        }
+      }
+
+      .action-buttons {
+        flex-direction: column;
+
+        .btn {
+          width: 100%;
+        }
+      }
+    }
+  }
+}

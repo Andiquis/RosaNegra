@@ -1,0 +1,244 @@
+<div class="auth-container">
+  <!-- Líneas decorativas tech para admin -->
+  <div class="lines-container" *ngIf="userType === 'admin'">
+    <div class="line line-1"></div>
+    <div class="line line-2"></div>
+    <div class="line line-3"></div>
+    <div class="line line-4"></div>
+    <div class="line line-5"></div>
+    <div class="line line-6"></div>
+    <div class="line line-7"></div>
+    <div class="line line-8"></div>
+  </div>
+
+  <!-- Formulario de Login -->
+  <div class="login-form-container">
+    <div class="form-card">
+      <!-- Botón back dentro del card (solo para admin) -->
+      <button class="back-button" (click)="goBack()" type="button" *ngIf="userType === 'admin'">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+
+      <div class="form-header">
+        <!-- Logo solo para admin -->
+        <div class="logo-container" *ngIf="userType === 'admin'">
+          <img
+            src="https://i.pinimg.com/1200x/8c/f5/ab/8cf5ab37d3ed04a5bdceae8aa8d967ea.jpg"
+            alt="XQ Asis Logo"
+            class="logo-img"
+          />
+        </div>
+
+        <!-- Brand name solo para admin -->
+        <h1 class="brand-name" *ngIf="userType === 'admin'">xQAsis</h1>
+
+        <!-- Título con ícono (estilo company-login) -->
+        <h2 class="login-title" *ngIf="userType === 'admin'">
+          <i class="fa-solid fa-user-tie"></i>
+          Acceso para Administradores
+        </h2>
+        <p class="login-subtitle" *ngIf="userType === 'admin'">
+          Ingresa tus credenciales para continuar
+        </p>
+
+        <!-- Badge para otros tipos de usuario -->
+        <div
+          class="user-type-badge"
+          *ngIf="userType !== 'admin'"
+          [class.company-badge]="userType === 'company'"
+          [class.user-badge]="userType === 'user'"
+        >
+          <span class="badge-icon">
+            <i
+              [ngClass]="{
+                'fa-solid fa-building': userType === 'company',
+                'fa-solid fa-user': userType === 'user'
+              }"
+            ></i>
+          </span>
+          <span class="badge-text">
+            {{ userType === 'company' ? 'Empresa' : 'Usuario' }}
+          </span>
+        </div>
+        <h2 class="form-title" *ngIf="userType !== 'admin'">Iniciar Sesión</h2>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="username" class="form-label">
+            <span class="label-icon"><i class="fa-solid fa-user"></i></span>
+            Usuario
+          </label>
+          <input
+            type="text"
+            id="username"
+            formControlName="username"
+            class="form-control"
+            [class.is-invalid]="submitted && f['username'].errors"
+            placeholder="Ingresa tu usuario"
+          />
+          <div *ngIf="submitted && f['username'].errors" class="invalid-feedback">
+            <div *ngIf="f['username'].errors['required']">El usuario es requerido</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">
+            <span class="label-icon"><i class="fa-solid fa-lock"></i></span>
+            Contraseña
+          </label>
+          <div class="password-input-wrapper">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              formControlName="password"
+              class="form-control"
+              [class.is-invalid]="submitted && f['password'].errors"
+              placeholder="Ingresa tu contraseña"
+            />
+            <button type="button" class="password-toggle" (click)="togglePassword()">
+              <i class="fa-solid" [ngClass]="showPassword ? 'fa-eye' : 'fa-eye-slash'"></i>
+            </button>
+          </div>
+          <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+            <div *ngIf="f['password'].errors['required']">La contraseña es requerida</div>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" />
+            <span>Recordarme</span>
+          </label>
+          <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <div *ngIf="error && !showPendingApprovalMessage" class="alert alert-danger">
+          <span class="alert-icon">⚠️</span>
+          <span class="alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+          {{ error }}
+        </div>
+
+        <!-- Mensaje elegante de aprobación pendiente -->
+        <div *ngIf="showPendingApprovalMessage" class="pending-approval-card">
+          <div class="approval-icon-wrapper">
+            <div class="approval-icon">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  opacity="0.3"
+                />
+                <path
+                  d="M12 6v6l4 2"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="approval-pulse"></div>
+          </div>
+
+          <h3 class="approval-title">Solicitud en Revisión</h3>
+          <p class="approval-description">
+            Tu solicitud de administrador está siendo evaluada por nuestro equipo.
+            <strong>Te notificaremos por email</strong> tan pronto como sea aprobada.
+          </p>
+
+          <div class="approval-status">
+            <div class="status-item">
+              <span class="status-icon">✓</span>
+              <span class="status-text">Registro completado</span>
+            </div>
+            <div class="status-item">
+              <span class="status-icon">✓</span>
+              <span class="status-text">Email verificado</span>
+            </div>
+            <div class="status-item active">
+              <span class="status-icon">⏳</span>
+              <span class="status-text">Pendiente de aprobación</span>
+            </div>
+          </div>
+
+          <div class="approval-actions">
+            <button
+              type="button"
+              class="btn-resend"
+              (click)="resendApprovalRequest()"
+              [disabled]="resendingApproval"
+            >
+              <svg
+                *ngIf="!resendingApproval && !resendSuccess"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M21 3v5h-5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <div *ngIf="resendingApproval" class="spinner-resend"></div>
+              <svg *ngIf="resendSuccess" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M20 6L9 17l-5-5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span>{{
+                resendSuccess
+                  ? '¡Enviado!'
+                  : resendingApproval
+                  ? 'Enviando...'
+                  : 'Recordar a los supervisores'
+              }}</span>
+            </button>
+          </div>
+
+          <p class="approval-help">
+            ¿Necesitas ayuda? <a href="mailto:soporte@rosanegra.com">Contacta a soporte</a>
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-block"
+          [disabled]="loading || showPendingApprovalMessage"
+        >
+          <span *ngIf="loading" class="spinner"></span>
+          <span *ngIf="!loading">Iniciar Sesión</span>
+        </button>
+      </form>
+
+      <div class="form-footer">
+        <p *ngIf="userType === 'admin'">
+          ¿No tienes cuenta?
+          <a routerLink="/register/admin">Regístrate como Administrador</a>
+        </p>
+        <p *ngIf="userType === 'company'">
+          ¿No tienes cuenta?
+          <a routerLink="/register/company">Regístrate como Empresa</a>
+        </p>
+        <p *ngIf="userType === 'user'">
+          ¿No tienes cuenta?
+          <a [routerLink]="['/register']" [queryParams]="{ type: 'user' }">Regístrate aquí</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

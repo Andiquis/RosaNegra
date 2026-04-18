@@ -1,0 +1,94 @@
+<div class="auth-container">
+  <!-- Formulario de Login -->
+  <div class="login-form-container">
+    <div class="form-card">
+      <button class="back-button" (click)="goBack()">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+
+      <div class="form-header">
+        <div class="user-type-badge user-badge">
+          <span class="badge-icon">
+            <i class="fa-solid fa-user"></i>
+          </span>
+          <span class="badge-text">Usuario</span>
+        </div>
+        <h2 class="form-title">Iniciar Sesión</h2>
+        <p class="form-subtitle">Ingresa tus credenciales para continuar</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <!-- Usuario o Email -->
+        <div class="form-group">
+          <label for="username" class="form-label">
+            <span class="label-icon"><i class="fa-solid fa-envelope"></i></span>
+            Usuario o Email
+          </label>
+          <input
+            type="text"
+            id="username"
+            formControlName="username"
+            class="form-control"
+            [class.is-invalid]="submitted && f['username'].errors"
+            placeholder="Ingresa tu usuario o email"
+          />
+          <div *ngIf="submitted && f['username'].errors" class="invalid-feedback">
+            <div *ngIf="f['username'].errors['required']">El usuario es requerido</div>
+          </div>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="form-group">
+          <label for="password" class="form-label">
+            <span class="label-icon"><i class="fa-solid fa-lock"></i></span>
+            Contraseña
+          </label>
+          <div class="password-input-wrapper">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              formControlName="password"
+              class="form-control"
+              [class.is-invalid]="submitted && f['password'].errors"
+              placeholder="Ingresa tu contraseña"
+            />
+            <button type="button" class="password-toggle" (click)="togglePassword()" tabindex="-1">
+              <i class="fa-solid" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+            </button>
+          </div>
+          <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+            <div *ngIf="f['password'].errors['required']">La contraseña es requerida</div>
+          </div>
+        </div>
+
+        <!-- Opciones -->
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" />
+            <span>Recordarme</span>
+          </label>
+          <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <!-- Mensaje de error -->
+        <div *ngIf="error" class="alert alert-danger">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          {{ error }}
+        </div>
+
+        <!-- Botón de submit -->
+        <button type="submit" class="btn btn-primary" [disabled]="loading">
+          <span *ngIf="loading" class="spinner"></span>
+          <span *ngIf="!loading">Iniciar Sesión</span>
+        </button>
+      </form>
+
+      <div class="form-footer">
+        <p>
+          ¿No tienes cuenta?
+          <a routerLink="/register">Regístrate aquí</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,243 @@
+<div class="modal-overlay" (click)="onCancelar()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="modal-header">
+      <h2><i class="fas fa-user-tie"></i> Designar como Empleado</h2>
+      <button class="btn-close" (click)="onCancelar()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- Contenido -->
+    <div class="modal-body">
+      <!-- Info del Usuario (Readonly) -->
+      <div class="section user-info-section">
+        <h3><i class="fas fa-user"></i> Información del Usuario</h3>
+        <div class="user-card">
+          <div class="user-avatar">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <div class="user-details">
+            <div class="detail-row">
+              <span class="label">Nombre:</span>
+              <span class="value">{{ usuario.nombre }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Email:</span>
+              <span class="value">{{ usuario.email }}</span>
+            </div>
+            <div class="detail-row" *ngIf="usuario.dni">
+              <span class="label">DNI:</span>
+              <span class="value">{{ usuario.dni }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Empresa:</span>
+              <span class="value empresa-badge">{{ usuario.nombre_empresa }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form [formGroup]="empleadoForm">
+        <!-- Información Laboral -->
+        <div class="section">
+          <h3><i class="fas fa-briefcase"></i> Información Laboral</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="cargo">Cargo *</label>
+              <input
+                type="text"
+                id="cargo"
+                formControlName="cargo"
+                placeholder="Ej: Gerente de Ventas"
+                [class.error]="hasError('cargo', 'required')"
+              />
+              <span class="error-text" *ngIf="hasError('cargo', 'required')">El cargo es requerido</span>
+            </div>
+
+            <div class="form-group">
+              <label for="departamento">Departamento</label>
+              <input
+                type="text"
+                id="departamento"
+                formControlName="departamento"
+                placeholder="Ej: Ventas, RRHH, TI..."
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="tipo_contrato">Tipo de Contrato *</label>
+              <select id="tipo_contrato" formControlName="tipo_contrato">
+                <option *ngFor="let tipo of tiposContrato" [value]="tipo.value">
+                  {{ tipo.label }}
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="fecha_contratacion">Fecha de Contratación *</label>
+              <input
+                type="date"
+                id="fecha_contratacion"
+                formControlName="fecha_contratacion"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Remuneración -->
+        <div class="section">
+          <h3><i class="fas fa-money-bill-wave"></i> Remuneración</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="salario">Salario</label>
+              <input
+                type="number"
+                id="salario"
+                formControlName="salario"
+                placeholder="0.00"
+                min="0"
+                step="0.01"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="moneda">Moneda</label>
+              <select id="moneda" formControlName="moneda">
+                <option *ngFor="let mon of monedas" [value]="mon.value">
+                  {{ mon.label }}
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="comision_porcentaje">Comisión (%)</label>
+              <input
+                type="number"
+                id="comision_porcentaje"
+                formControlName="comision_porcentaje"
+                placeholder="0"
+                min="0"
+                max="100"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Horario -->
+        <div class="section">
+          <h3><i class="fas fa-clock"></i> Horario</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="turno">Turno</label>
+              <select id="turno" formControlName="turno">
+                <option *ngFor="let t of turnos" [value]="t.value">
+                  {{ t.label }}
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="hora_entrada">Hora Entrada</label>
+              <input
+                type="time"
+                id="hora_entrada"
+                formControlName="hora_entrada_programada"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="hora_salida">Hora Salida</label>
+              <input
+                type="time"
+                id="hora_salida"
+                formControlName="hora_salida_programada"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="tolerancia">Tolerancia (min)</label>
+              <input
+                type="number"
+                id="tolerancia"
+                formControlName="minutos_tolerancia"
+                min="0"
+                max="60"
+              />
+            </div>
+          </div>
+
+          <div class="form-group dias-laborales">
+            <label>Días Laborales</label>
+            <div class="dias-checkboxes">
+              <button
+                type="button"
+                *ngFor="let dia of diasSemana; let i = index"
+                class="dia-btn"
+                [class.active]="dia.checked"
+                (click)="toggleDia(i)"
+              >
+                {{ dia.label }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sucursales -->
+        <div class="section">
+          <h3><i class="fas fa-building"></i> Asignar a Sucursales</h3>
+          <p class="help-text">Selecciona las sucursales donde trabajará este empleado</p>
+
+          <div class="sucursales-list" *ngIf="getSucursalesEmpresa().length > 0">
+            <div
+              class="sucursal-item"
+              *ngFor="let sucursal of getSucursalesEmpresa()"
+              [class.selected]="isSucursalSelected(sucursal.id_sucursal)"
+            >
+              <div class="sucursal-checkbox" (click)="toggleSucursal(sucursal.id_sucursal)">
+                <i *ngIf="isSucursalSelected(sucursal.id_sucursal)" class="fas fa-check-square"></i>
+                <i *ngIf="!isSucursalSelected(sucursal.id_sucursal)" class="far fa-square"></i>
+              </div>
+              <div class="sucursal-info" (click)="toggleSucursal(sucursal.id_sucursal)">
+                <span class="sucursal-nombre">{{ sucursal.nombre_sucursal }}</span>
+                <span class="sucursal-codigo">{{ sucursal.codigo_sucursal }}</span>
+                <span class="sucursal-ciudad" *ngIf="sucursal.ciudad_sucursal">
+                  {{ sucursal.ciudad_sucursal }}
+                </span>
+              </div>
+              <div class="responsable-toggle" *ngIf="isSucursalSelected(sucursal.id_sucursal)">
+                <label class="toggle-label">
+                  <input
+                    type="checkbox"
+                    [checked]="isResponsable(sucursal.id_sucursal)"
+                    (change)="toggleResponsable(sucursal.id_sucursal)"
+                  />
+                  <span class="toggle-text">Responsable</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="empty-sucursales" *ngIf="getSucursalesEmpresa().length === 0">
+            <i class="fas fa-info-circle"></i>
+            <p>No hay sucursales disponibles para esta empresa</p>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="onCancelar()">
+        <i class="fas fa-times"></i> Cancelar
+      </button>
+      <button
+        class="btn-confirm"
+        (click)="onConfirmar()"
+        [disabled]="empleadoForm.invalid"
+      >
+        <i class="fas fa-check"></i> Designar Empleado
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+// Usar estilos compartidos del login
+@use '../login/login.component.scss';
+
+// Estilos adicionales para el panel de facturación
+.billing-info {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border: 2px solid #0ea5e9;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+
+  h3 {
+    color: #0369a1;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &:before {
+      content: '💰';
+      font-size: 20px;
+    }
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      padding: 8px 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #0c4a6e;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+
+      &:not(:last-child) {
+        border-bottom: 1px solid #bae6fd;
+      }
+
+      strong {
+        color: #0369a1;
+        font-weight: 600;
+      }
+    }
+  }
+}

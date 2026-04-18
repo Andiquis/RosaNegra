@@ -1,0 +1,241 @@
+<div class="auth-container">
+  <div class="login-form-container">
+    <div class="form-card">
+      <button class="back-button" (click)="goBack()">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+
+      <div class="form-header">
+        <div class="user-type-badge user-badge">
+          <span class="badge-icon"><i class="fa-solid fa-user"></i></span>
+          <span class="badge-text">Usuario</span>
+        </div>
+        <h2 class="form-title">Crear Cuenta</h2>
+        <p class="form-subtitle">Regístrate para acceder a nuestros servicios</p>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <!-- Nombre -->
+        <div class="form-group">
+          <label for="nombre" class="form-label">
+            <span class="label-icon"><i class="fa-solid fa-user"></i></span>
+            Nombre Completo
+          </label>
+          <input
+            type="text"
+            id="nombre"
+            formControlName="nombre"
+            class="form-control"
+            placeholder="Ingresa tu nombre completo"
+            [class.is-invalid]="submitted && f['nombre'].errors"
+          />
+          <div *ngIf="submitted && f['nombre'].errors" class="invalid-feedback">
+            <div *ngIf="f['nombre'].errors['required']">El nombre es requerido</div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email" class="form-label">
+            <span class="label-icon"><i class="fa-solid fa-envelope"></i></span>
+            Email
+          </label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            class="form-control"
+            placeholder="correo@ejemplo.com"
+            [class.is-invalid]="submitted && f['email'].errors"
+          />
+          <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+            <div *ngIf="f['email'].errors['required']">El email es requerido</div>
+            <div *ngIf="f['email'].errors['email']">Email inválido</div>
+          </div>
+        </div>
+
+        <!-- Teléfono (Opcional) -->
+        <div class="form-group">
+          <label for="telefono" class="form-label">
+            <span class="label-icon"><i class="fa-solid fa-phone"></i></span>
+            Teléfono (Opcional)
+          </label>
+          <input
+            type="tel"
+            id="telefono"
+            formControlName="telefono"
+            class="form-control"
+            placeholder="+51 999 999 999"
+          />
+        </div>
+
+        <!-- Código de Invitación (Opcional) -->
+        <div class="form-group">
+          <label for="codigoInvitacion" class="form-label">
+            <span class="label-icon"><i class="fa-solid fa-ticket"></i></span>
+            Código de Invitación (Opcional)
+          </label>
+          <input
+            type="text"
+            id="codigoInvitacion"
+            formControlName="codigoInvitacion"
+            class="form-control"
+            placeholder="EMP-XXXX (si lo tienes)"
+          />
+          <small class="form-text"
+            >Si fuiste invitado por una empresa, ingresa su código aquí</small
+          >
+        </div>
+
+        <!-- Contraseña -->
+        <div class="form-group">
+          <label for="password" class="form-label">
+            <span class="label-icon"><i class="fa-solid fa-lock"></i></span>
+            Contraseña
+          </label>
+          <div class="password-input-wrapper">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              formControlName="password"
+              class="form-control"
+              placeholder="Mínimo 8 caracteres"
+              [class.is-invalid]="submitted && f['password'].errors"
+            />
+            <button type="button" class="toggle-password" (click)="togglePassword()" tabindex="-1">
+              <i [class]="showPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+            </button>
+          </div>
+          <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+            <div *ngIf="f['password'].errors['required']">La contraseña es requerida</div>
+            <div *ngIf="f['password'].errors['minlength']">Mínimo 8 caracteres</div>
+          </div>
+        </div>
+
+        <!-- Confirmar Contraseña -->
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">
+            <span class="label-icon"><i class="fa-solid fa-lock"></i></span>
+            Confirmar Contraseña
+          </label>
+          <div class="password-input-wrapper">
+            <input
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              id="confirmPassword"
+              formControlName="confirmPassword"
+              class="form-control"
+              placeholder="Repite tu contraseña"
+              [class.is-invalid]="submitted && f['confirmPassword'].errors"
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="toggleConfirmPassword()"
+              tabindex="-1"
+            >
+              <i [class]="showConfirmPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+            </button>
+          </div>
+          <div *ngIf="submitted && f['confirmPassword'].errors" class="invalid-feedback">
+            <div *ngIf="f['confirmPassword'].errors['required']">Confirma tu contraseña</div>
+            <div *ngIf="f['confirmPassword'].errors['mustMatch']">Las contraseñas no coinciden</div>
+          </div>
+        </div>
+
+        <!-- Mensaje de error general -->
+        <div *ngIf="error" class="alert alert-danger">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          {{ error }}
+        </div>
+
+        <!-- Mensaje de éxito -->
+        <div *ngIf="success && !showVerificationModal" class="alert alert-success">
+          <i class="fa-solid fa-check-circle"></i>
+          {{ success }}
+        </div>
+
+        <!-- Botón de submit -->
+        <button type="submit" class="btn btn-primary" [disabled]="loading">
+          <span *ngIf="loading" class="spinner"></span>
+          <span *ngIf="!loading">Crear Cuenta</span>
+          <span *ngIf="loading">Creando cuenta...</span>
+        </button>
+      </form>
+
+      <!-- Link a login -->
+      <div class="form-footer">
+        <p>
+          ¿Ya tienes cuenta?
+          <a routerLink="/login">Inicia sesión aquí</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Verificación de Email -->
+  <div
+    *ngIf="showVerificationModal"
+    class="verification-modal-overlay"
+    (click)="showVerificationModal = false"
+  >
+    <div class="verification-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-envelope"></i> Verifica tu Email</h3>
+        <button class="close-button" (click)="showVerificationModal = false">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-description">Hemos enviado un código de verificación de 6 dígitos a:</p>
+        <p class="modal-email">{{ verificationEmail }}</p>
+
+        <div class="verification-code-input">
+          <input
+            type="text"
+            maxlength="6"
+            placeholder="000000"
+            #verificationCodeInput
+            class="code-input"
+            (keypress)="onlyNumbers($event)"
+          />
+        </div>
+
+        <div class="modal-info">
+          <p class="reenvios-info">
+            <i class="fa-solid fa-info-circle"></i>
+            Intentos restantes: <strong>{{ reenviosRestantes }}</strong>
+          </p>
+        </div>
+
+        <div *ngIf="error" class="alert alert-danger-modal">
+          {{ error }}
+        </div>
+
+        <div *ngIf="success" class="alert alert-success-modal">
+          {{ success }}
+        </div>
+
+        <div class="modal-actions">
+          <button
+            class="btn btn-primary btn-verify"
+            (click)="verifyCode(verificationCodeInput.value)"
+            [disabled]="loading"
+          >
+            <span *ngIf="!loading">Verificar Código</span>
+            <span *ngIf="loading">Verificando...</span>
+          </button>
+
+          <button
+            class="btn btn-secondary btn-resend"
+            (click)="resendCode()"
+            [disabled]="loading || reenviosRestantes === 0"
+          >
+            <i class="fa-solid fa-redo"></i>
+            Reenviar Código
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

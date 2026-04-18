@@ -1,0 +1,347 @@
+<div class="admin-dashboard">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <img
+          src="https://i.pinimg.com/1200x/8c/f5/ab/8cf5ab37d3ed04a5bdceae8aa8d967ea.jpg"
+          alt="XQ Asis Logo"
+        />
+      </div>
+      <h2 class="brand-name">XQ Asis</h2>
+      <span class="role-badge">Super Administrador</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a
+        (click)="setActiveView('dashboard')"
+        [class.active]="activeView === 'dashboard'"
+        class="nav-item"
+      >
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Dashboard</span>
+      </a>
+      <a
+        (click)="setActiveView('companies')"
+        [class.active]="activeView === 'companies'"
+        class="nav-item"
+      >
+        <i class="fa-solid fa-building-user"></i>
+        <span>Gestión de Empresas</span>
+      </a>
+      <a (click)="setActiveView('users')" [class.active]="activeView === 'users'" class="nav-item">
+        <i class="fa-solid fa-users"></i>
+        <span>Usuarios</span>
+      </a>
+      <a
+        (click)="setActiveView('reports')"
+        [class.active]="activeView === 'reports'"
+        class="nav-item"
+      >
+        <i class="fa-solid fa-file-alt"></i>
+        <span>Reportes</span>
+      </a>
+      <a
+        (click)="setActiveView('settings')"
+        [class.active]="activeView === 'settings'"
+        class="nav-item"
+      >
+        <i class="fa-solid fa-cog"></i>
+        <span>Configuración</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="avatar">
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <div class="user-info">
+          <p class="user-name">{{ currentUser?.username || 'Super Admin' }}</p>
+          <p class="user-email">{{ currentUser?.email }}</p>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Cerrar Sesión</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="breadcrumb">
+          <i class="fa-solid fa-home"></i>
+          <span>{{ getBreadcrumb() }}</span>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <div class="search-box">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" placeholder="Buscar..." />
+        </div>
+        <button class="icon-btn">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge">3</span>
+        </button>
+        <button class="icon-btn">
+          <i class="fa-solid fa-envelope"></i>
+          <span class="badge">5</span>
+        </button>
+        <div class="time-display">
+          <i class="fa-solid fa-clock"></i>
+          <span>{{ currentTime }}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Home View -->
+    <div *ngIf="activeView === 'dashboard'">
+      <section class="welcome-section">
+        <div class="terminal-header">
+          <div class="terminal-line">
+            <span class="prompt">root@xqasis</span>
+            <span class="command">systemctl status</span>
+          </div>
+          <div class="terminal-line">
+            <span class="output">
+              ● <strong>XQ Asis Control Panel</strong> - Sistema activo y funcionando
+            </span>
+          </div>
+          <div class="terminal-line">
+            <span class="output">
+              Usuario conectado: <strong>{{ currentUser?.username || 'superadmin' }}</strong>
+            </span>
+          </div>
+          <div class="terminal-line">
+            <span class="output">
+              Nivel de acceso: <strong>ROOT</strong> | Privilegios: <strong>ADMIN_FULL</strong>
+            </span>
+          </div>
+          <div class="system-status">
+            <div class="status-item">
+              <span class="status-label">Estado:</span>
+              <span class="status-value">● ONLINE</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Uptime:</span>
+              <span class="status-value">{{ currentTime }}</span>
+            </div>
+            <div class="status-item">
+              <span class="status-label">Sistema:</span>
+              <span class="status-value">v2.5.0-cyber</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="welcome-actions">
+          <button class="action-btn primary" (click)="setActiveView('companies')">
+            <i class="fa-solid fa-plus-circle"></i>
+            <span>Nueva Empresa</span>
+          </button>
+          <button class="action-btn secondary">
+            <i class="fa-solid fa-download"></i>
+            <span>Exportar Logs</span>
+          </button>
+          <button class="action-btn danger">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Modo Seguro</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="stat-card blue">
+          <div class="stat-icon">
+            <i class="fa-solid fa-building"></i>
+          </div>
+          <div class="stat-details">
+            <p class="stat-label">Empresas Registradas</p>
+            <h3 class="stat-value">0</h3>
+            <div class="stat-trend positive">
+              <span>0% este mes</span>
+            </div>
+          </div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <div class="stat-details">
+            <p class="stat-label">Sucursales Activas</p>
+            <h3 class="stat-value">0</h3>
+            <div class="stat-trend positive">
+              <span>0% este mes</span>
+            </div>
+          </div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="stat-details">
+            <p class="stat-label">Usuarios Totales</p>
+            <h3 class="stat-value">0</h3>
+            <div class="stat-trend positive">
+              <span>0% este mes</span>
+            </div>
+          </div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon">
+            <i class="fa-solid fa-chart-bar"></i>
+          </div>
+          <div class="stat-details">
+            <p class="stat-label">Ingresos del Mes</p>
+            <h3 class="stat-value">$0</h3>
+            <div class="stat-trend positive">
+              <span>0% este mes</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="card activity-card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              Actividad del Sistema
+            </h2>
+            <button class="btn-link">Ver Logs</button>
+          </div>
+          <div class="card-body">
+            <div class="activity-list">
+              <div class="activity-item blue">
+                <div class="activity-icon">
+                  <i class="fa-solid fa-building"></i>
+                </div>
+                <div class="activity-details">
+                  <p class="activity-title">Nueva empresa registrada</p>
+                  <p class="activity-time">Hace 2 horas</p>
+                </div>
+                <span class="activity-status">Success</span>
+              </div>
+              <div class="activity-item green">
+                <div class="activity-icon">
+                  <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <div class="activity-details">
+                  <p class="activity-title">Nuevo administrador verificado</p>
+                  <p class="activity-time">Hace 5 horas</p>
+                </div>
+                <span class="activity-status">Success</span>
+              </div>
+              <div class="activity-item purple">
+                <div class="activity-icon">
+                  <i class="fa-solid fa-store"></i>
+                </div>
+                <div class="activity-details">
+                  <p class="activity-title">Sucursal activada en el sistema</p>
+                  <p class="activity-time">Hace 1 día</p>
+                </div>
+                <span class="activity-status">Success</span>
+              </div>
+              <div class="activity-item orange">
+                <div class="activity-icon">
+                  <i class="fa-solid fa-database"></i>
+                </div>
+                <div class="activity-details">
+                  <p class="activity-title">Backup automático completado</p>
+                  <p class="activity-time">Hace 2 días</p>
+                </div>
+                <span class="activity-status">Success</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card panel-card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i class="fa-solid fa-terminal"></i>
+              Info de Sesión
+            </h2>
+          </div>
+          <div class="card-body">
+            <div class="session-details">
+              <div class="session-item">
+                <span class="label">Usuario</span>
+                <span class="value">{{ currentUser?.username || 'superadmin' }}</span>
+              </div>
+              <div class="session-item">
+                <span class="label">Email</span>
+                <span class="value">{{ currentUser?.email || 'admin@xqasis.com' }}</span>
+              </div>
+              <div class="session-item">
+                <span class="label">Access Token</span>
+                <span class="value token-preview">{{ getAccessTokenPreview() }}</span>
+              </div>
+              <div class="session-item">
+                <span class="label">Refresh Token</span>
+                <span class="value token-preview">{{ getRefreshTokenPreview() }}</span>
+              </div>
+              <div class="session-item">
+                <span class="label">Timestamp</span>
+                <span class="value">{{ currentTime }}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Companies View -->
+    <div *ngIf="activeView === 'companies'">
+      <app-company-management></app-company-management>
+    </div>
+
+    <!-- Users View -->
+    <div *ngIf="activeView === 'users'">
+      <section class="card personal-card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <i class="fa-solid fa-users"></i>
+            Gestión de Usuarios
+          </h2>
+        </div>
+        <div class="card-body">
+          <p>
+            Administra y visualiza los usuarios registrados en el sistema. (Módulo en construcción)
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Reports View -->
+    <div *ngIf="activeView === 'reports'">
+      <section class="card personal-card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <i class="fa-solid fa-file-alt"></i>
+            Reportes
+          </h2>
+        </div>
+        <div class="card-body">
+          <p>Genera y consulta reportes del sistema. (Módulo en construcción)</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Settings View -->
+    <div *ngIf="activeView === 'settings'">
+      <section class="card personal-card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <i class="fa-solid fa-cog"></i>
+            Configuración
+          </h2>
+        </div>
+        <div class="card-body">
+          <p>Configura las opciones avanzadas del sistema. (Módulo en construcción)</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>

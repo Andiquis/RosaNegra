@@ -1,0 +1,912 @@
+<div class="company-management">
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1><i class="fas fa-building"></i> Gestión de Empresas y Sucursales</h1>
+      <p>Administra las empresas registradas y sus sucursales</p>
+    </div>
+  </div>
+
+  <!-- Mensajes de alerta con animación -->
+  <div class="alerts">
+    <div *ngIf="successMessage" class="alert alert-success animate-in">
+      <i class="fas fa-check-circle"></i>
+      <span>{{ successMessage }}</span>
+      <button class="alert-close" (click)="successMessage = ''">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div *ngIf="errorMessage" class="alert alert-danger animate-in">
+      <i class="fas fa-exclamation-circle"></i>
+      <span>{{ errorMessage }}</span>
+      <button class="alert-close" (click)="errorMessage = ''">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tabs de navegación -->
+  <div class="tabs-container">
+    <div class="tabs">
+      <button
+        class="tab"
+        [class.active]="activeTab === 'empresas'"
+        (click)="setActiveTab('empresas')"
+      >
+        <i class="fas fa-building"></i> Empresas
+      </button>
+      <button
+        class="tab"
+        [class.active]="activeTab === 'sucursales'"
+        (click)="setActiveTab('sucursales')"
+      >
+        <i class="fas fa-store"></i> Sucursales
+      </button>
+      <button
+        class="tab"
+        [class.active]="activeTab === 'estadisticas'"
+        (click)="setActiveTab('estadisticas')"
+      >
+        <i class="fas fa-chart-bar"></i> Estadísticas
+      </button>
+    </div>
+  </div>
+
+  <!-- Contenido de Empresas -->
+  <div *ngIf="activeTab === 'empresas'" class="tab-content">
+    <!-- COMENTADO: Banner de activación deshabilitado hasta integrar Culqi
+    <div *ngIf="getPendingCompaniesCount() > 0" class="info-banner warning">
+      <i class="fas fa-exclamation-triangle"></i>
+      <div class="banner-content">
+        <strong>{{ getPendingCompaniesCount() }} empresa(s) pendiente(s) de activación</strong>
+        <p>Estas empresas requieren pago de activación para poder ser utilizadas.</p>
+      </div>
+    </div>
+    -->
+
+    <div class="content-header">
+      <div class="filters">
+        <select [(ngModel)]="filtroEstado" (change)="loadEmpresas()" class="filter-select">
+          <option value="">Todos los estados</option>
+          <option [value]="EstadoEmpresa.PENDIENTE">Pendientes</option>
+          <option [value]="EstadoEmpresa.APROBADA">Aprobadas</option>
+          <option [value]="EstadoEmpresa.RECHAZADA">Rechazadas</option>
+          <option [value]="EstadoEmpresa.INACTIVA">Inactivas</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" (click)="openEmpresaModal()">
+        <i class="fas fa-plus"></i> Nueva Empresa
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="loading"><i class="fas fa-spinner fa-spin"></i> Cargando...</div>
+
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>RUC</th>
+            <th>Rubro</th>
+            <th>Email</th>
+            <!-- OCULTO: Columna de Estado
+            <th>Estado</th>
+            -->
+            <!-- COMENTADO: Facturación deshabilitada hasta integrar Culqi
+            <th>Facturación</th>
+            -->
+            <th>Fecha Registro</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let empresa of empresas">
+            <td>{{ empresa.id_empresa }}</td>
+            <td>
+              <code class="codigo-empresa">{{ empresa.codigo_de_empresa }}</code>
+            </td>
+            <td>
+              <strong>{{ empresa.nombre_empresa }}</strong>
+              <div class="subtitle" *ngIf="empresa.razon_social">{{ empresa.razon_social }}</div>
+            </td>
+            <td>{{ empresa.ruc_empresa || '-' }}</td>
+            <td>{{ empresa.rubro_empresa || '-' }}</td>
+            <td>{{ empresa.email_empresa || '-' }}</td>
+            <!-- OCULTO: Celda de Estado
+            <td>
+              <span class="badge" [ngClass]="getEstadoBadgeClass(empresa.estado_empresa)">
+                {{ getEstadoTexto(empresa.estado_empresa) }}
+              </span>
+            </td>
+            -->
+            <!-- COMENTADO: Columna de facturación deshabilitada hasta integrar Culqi
+            <td>
+              <button
+                *ngIf="empresa.estado_empresa === 'pendiente'"
+                class="btn btn-sm btn-primary"
+                (click)="openBillingModal(empresa)"
+                title="Pagar para activar empresa"
+              >
+                <i class="fas fa-credit-card"></i> Pagar activación
+              </button>
+              <button
+                *ngIf="empresa.estado_empresa !== 'pendiente'"
+                class="btn-icon btn-billing"
+                (click)="openBillingModal(empresa)"
+                title="Ver estado de facturación"
+              >
+                <i class="fas fa-file-invoice-dollar"></i>
+              </button>
+            </td>
+            -->
+            <td>{{ empresa.fecha_registro | date : 'short' }}</td>
+            <td>
+              <div class="actions">
+                <button
+                  class="btn-icon btn-view"
+                  (click)="viewSucursales(empresa)"
+                  title="Ver sucursales"
+                >
+                  <i class="fas fa-store"></i>
+                </button>
+                <button
+                  class="btn-icon btn-edit"
+                  (click)="openEmpresaModal(empresa)"
+                  title="Editar empresa"
+                >
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button
+                  *ngIf="empresa.estado_empresa !== EstadoEmpresa.ACTIVA"
+                  class="btn-icon btn-delete"
+                  (click)="deleteEmpresa(empresa.id_empresa, empresa.nombre_empresa)"
+                  title="Eliminar empresa"
+                >
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="!loading && empresas.length === 0" class="empty-state">
+        <i class="fas fa-building fa-3x"></i>
+        <p>No hay empresas registradas</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido de Sucursales -->
+  <div *ngIf="activeTab === 'sucursales'" class="tab-content">
+    <div class="content-header">
+      <div *ngIf="selectedEmpresa" class="selected-empresa">
+        <i class="fas fa-building"></i> {{ selectedEmpresa.nombre_empresa }}
+        <button class="btn btn-sm" (click)="selectedEmpresa = null; loadSucursales()">
+          Ver todas
+        </button>
+      </div>
+      <button class="btn btn-primary" (click)="openSucursalModal()">
+        <i class="fas fa-plus"></i> Nueva Sucursal
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="loading"><i class="fas fa-spinner fa-spin"></i> Cargando...</div>
+
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Empresa</th>
+            <th>Ciudad</th>
+            <th>Teléfono</th>
+            <!-- OCULTO: Columnas Matrix y Estado
+            <th>Matriz</th>
+            <th>Estado</th>
+            -->
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let sucursal of sucursales">
+            <td>{{ sucursal.id_sucursal }}</td>
+            <td>
+              <code>{{ sucursal.codigo_sucursal }}</code>
+            </td>
+            <td>
+              <strong>{{ sucursal.nombre_sucursal }}</strong>
+            </td>
+            <td>{{ sucursal.empresa?.nombre_empresa || 'N/A' }}</td>
+            <td>
+              {{ sucursal.ciudad_sucursal || '-' }}, {{ sucursal.departamento_sucursal || '-' }}
+            </td>
+            <td>{{ sucursal.telefono_sucursal || '-' }}</td>
+            <!-- OCULTO: Celdas Matrix y Estado
+            <td>
+              <span *ngIf="sucursal.es_matriz" class="badge badge-primary">
+                <i class="fas fa-star"></i> Matriz
+              </span>
+            </td>
+            <td>
+              <span class="badge" [ngClass]="getEstadoBadgeClass(sucursal.estado_sucursal)">
+                {{ sucursal.estado_sucursal }}
+              </span>
+            </td>
+            -->
+            <td>
+              <div class="actions">
+                <button
+                  class="btn-icon btn-view"
+                  (click)="viewSucursalPassword(sucursal.id_sucursal, sucursal.nombre_sucursal)"
+                  title="Ver/Resetear Contraseña"
+                >
+                  <i class="fas fa-key"></i>
+                </button>
+                <button
+                  class="btn-icon btn-edit"
+                  (click)="openSucursalModal(sucursal)"
+                  title="Editar"
+                >
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button
+                  class="btn-icon btn-delete"
+                  (click)="deleteSucursal(sucursal.id_sucursal)"
+                  title="Eliminar"
+                >
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="!loading && sucursales.length === 0" class="empty-state">
+        <i class="fas fa-store fa-3x"></i>
+        <p>No hay sucursales registradas</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido de Estadísticas -->
+  <div *ngIf="activeTab === 'estadisticas'" class="tab-content">
+    <div *ngIf="estadisticas" class="stats-grid">
+      <div class="stat-card blue">
+        <div class="stat-icon">
+          <i class="fas fa-building"></i>
+        </div>
+        <div class="stat-info">
+          <h3>{{ estadisticas.empresas.total }}</h3>
+          <p>Total Empresas</p>
+        </div>
+      </div>
+
+      <div class="stat-card yellow">
+        <div class="stat-icon">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-info">
+          <h3>{{ estadisticas.empresas.pendientes }}</h3>
+          <p>Pendientes de Aprobación</p>
+        </div>
+      </div>
+
+      <div class="stat-card green">
+        <div class="stat-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-info">
+          <h3>{{ estadisticas.empresas.aprobadas }}</h3>
+          <p>Empresas Aprobadas</p>
+        </div>
+      </div>
+
+      <div class="stat-card red">
+        <div class="stat-icon">
+          <i class="fas fa-times-circle"></i>
+        </div>
+        <div class="stat-info">
+          <h3>{{ estadisticas.empresas.rechazadas }}</h3>
+          <p>Empresas Rechazadas</p>
+        </div>
+      </div>
+
+      <div class="stat-card purple">
+        <div class="stat-icon">
+          <i class="fas fa-store"></i>
+        </div>
+        <div class="stat-info">
+          <h3>{{ estadisticas.sucursales.total }}</h3>
+          <p>Total Sucursales</p>
+        </div>
+      </div>
+
+      <div class="stat-card green">
+        <div class="stat-icon">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="stat-info">
+          <h3>{{ estadisticas.sucursales.activas }}</h3>
+          <p>Sucursales Activas</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Empresa -->
+<div *ngIf="showEmpresaModal" class="modal" (click)="closeEmpresaModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>
+        <i class="fas fa-building"></i>
+        {{ isEditingEmpresa ? 'Editar Empresa' : 'Nueva Empresa' }}
+      </h2>
+      <button class="btn-close" (click)="closeEmpresaModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Error dentro del modal -->
+      <div *ngIf="modalErrorMessage" class="alert alert-danger modal-alert">
+        <i class="fas fa-exclamation-circle"></i> {{ modalErrorMessage }}
+      </div>
+
+      <!-- COMENTADO: Info de facturación deshabilitada hasta integrar Culqi
+      <div *ngIf="!isEditingEmpresa" class="info-box billing-info-box">
+        <div class="info-header">
+          <i class="fas fa-info-circle"></i>
+          <strong>Información de Facturación</strong>
+        </div>
+        <div class="info-content">
+          <p *ngIf="empresas.length === 0" class="success-text">
+            <i class="fas fa-gift"></i>
+            <strong>¡Tu primera empresa es TOTALMENTE GRATIS!</strong>
+          </p>
+          <p *ngIf="empresas.length > 0" class="warning-text">
+            <i class="fas fa-credit-card"></i>
+            Esta es tu empresa <strong>#{{ empresas.length + 1 }}</strong
+            >. Se generará una <strong>factura de activación de S/50</strong> que deberás pagar para
+            activarla.
+          </p>
+          <hr />
+          <p class="info-text">
+            <i class="fas fa-store"></i>
+            Cada sucursal que crees se facturará <strong>S/20 mensuales</strong> al final de cada
+            mes (postpago).
+          </p>
+        </div>
+      </div>
+      -->
+
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label>Nombre de la Empresa *</label>
+          <input
+            type="text"
+            [(ngModel)]="empresaForm.nombre_empresa"
+            placeholder="Ej: Restaurante Rosa Negra"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>RUC</label>
+          <input
+            type="text"
+            [(ngModel)]="empresaForm.ruc_empresa"
+            placeholder="11 dígitos"
+            maxlength="11"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Razón Social</label>
+          <input
+            type="text"
+            [(ngModel)]="empresaForm.razon_social"
+            placeholder="Razón social completa"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input
+            type="text"
+            [(ngModel)]="empresaForm.telefono_empresa"
+            placeholder="+51 999999999"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input
+            type="email"
+            [(ngModel)]="empresaForm.email_empresa"
+            placeholder="contacto@empresa.com"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group full-width">
+          <label>Dirección</label>
+          <input
+            type="text"
+            [(ngModel)]="empresaForm.direccion_empresa"
+            placeholder="Dirección completa"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Rubro</label>
+          <input
+            type="text"
+            [(ngModel)]="empresaForm.rubro_empresa"
+            placeholder="Ej: Restaurantes"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Sitio Web</label>
+          <input
+            type="url"
+            [(ngModel)]="empresaForm.sitio_web"
+            placeholder="https://..."
+            class="form-control"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="closeEmpresaModal()">Cancelar</button>
+      <button class="btn btn-primary" (click)="saveEmpresa()" [disabled]="loading">
+        <i class="fas fa-save"></i>
+        {{ isEditingEmpresa ? 'Actualizar' : 'Crear' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Sucursal -->
+<div *ngIf="showSucursalModal" class="modal" (click)="closeSucursalModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>
+        <i class="fas fa-store"></i>
+        {{ isEditingSucursal ? 'Editar Sucursal' : 'Nueva Sucursal' }}
+      </h2>
+      <button class="btn-close" (click)="closeSucursalModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Error dentro del modal -->
+      <div *ngIf="modalErrorMessage" class="alert alert-danger modal-alert">
+        <i class="fas fa-exclamation-circle"></i> {{ modalErrorMessage }}
+      </div>
+
+      <!-- COMENTADO: Info de facturación deshabilitada hasta integrar Culqi
+      <div *ngIf="!isEditingSucursal" class="info-box billing-info-box">
+        <div class="info-header">
+          <i class="fas fa-info-circle"></i>
+          <strong>Información de Facturación</strong>
+        </div>
+        <div class="info-content">
+          <p class="info-text">
+            <i class="fas fa-calendar-alt"></i>
+            Cada sucursal se factura en <strong>postpago mensual</strong> al final de cada mes.
+          </p>
+          <p class="warning-text">
+            <i class="fas fa-money-bill-wave"></i>
+            Costo mensual por sucursal: <strong>S/20</strong>
+          </p>
+          <hr />
+          <p class="info-text small">
+            <i class="fas fa-info-circle"></i>
+            El primer ciclo de facturación se generará automáticamente al finalizar el mes.
+          </p>
+        </div>
+      </div>
+      -->
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Empresa *</label>
+          <select
+            [(ngModel)]="sucursalForm.id_empresa"
+            class="form-control"
+            [disabled]="isEditingSucursal"
+            required
+          >
+            <option value="">Seleccione una empresa</option>
+            <option *ngFor="let emp of empresas" [value]="emp.id_empresa">
+              {{ emp.nombre_empresa }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Nombre de la Sucursal *</label>
+          <input
+            type="text"
+            [(ngModel)]="sucursalForm.nombre_sucursal"
+            placeholder="Ej: Sucursal Centro"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <div class="form-group full-width" *ngIf="!isEditingSucursal">
+          <label>Contraseña *</label>
+          <div class="password-input-group">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="sucursalForm.password_sucursal"
+              placeholder="Mínimo 8 caracteres"
+              class="form-control"
+              required
+            />
+            <button type="button" class="toggle-password" (click)="showPassword = !showPassword">
+              <i [class]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group full-width" *ngIf="!isEditingSucursal">
+          <label>Repetir Contraseña *</label>
+          <div class="password-input-group">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="confirmPassword"
+              placeholder="Repetir contraseña"
+              class="form-control"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input
+            type="text"
+            [(ngModel)]="sucursalForm.telefono_sucursal"
+            placeholder="+51 999999999"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input
+            type="email"
+            [(ngModel)]="sucursalForm.email_sucursal"
+            placeholder="sucursal@empresa.com"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group full-width">
+          <label>Dirección</label>
+          <input
+            type="text"
+            [(ngModel)]="sucursalForm.direccion_sucursal"
+            placeholder="Dirección completa"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Ciudad</label>
+          <input
+            type="text"
+            [(ngModel)]="sucursalForm.ciudad_sucursal"
+            placeholder="Lima"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Departamento</label>
+          <input
+            type="text"
+            [(ngModel)]="sucursalForm.departamento_sucursal"
+            placeholder="Lima"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>País</label>
+          <input
+            type="text"
+            [(ngModel)]="sucursalForm.pais_sucursal"
+            placeholder="Perú"
+            class="form-control"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>
+            <input type="checkbox" [(ngModel)]="sucursalForm.es_matriz" />
+            Es sucursal matriz
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="closeSucursalModal()">Cancelar</button>
+      <button class="btn btn-primary" (click)="saveSucursal()" [disabled]="loading">
+        <i class="fas fa-save"></i>
+        {{ isEditingSucursal ? 'Actualizar' : 'Crear' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Facturación con Recibo -->
+<div class="modal-overlay" *ngIf="showBillingModal" (click)="closeBillingModal()">
+  <div class="modal-content billing-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>
+        <i class="fas fa-file-invoice-dollar"></i>
+        {{ selectedEmpresa?.estado_empresa === 'pendiente' ? 'Recibo de Activación' : 'Estado de Facturación' }}
+      </h2>
+      <button class="close-button" (click)="closeBillingModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Loading -->
+      <div *ngIf="loadingBilling" class="loading-billing">
+        <i class="fas fa-spinner fa-spin fa-3x"></i>
+        <p>Cargando información de facturación...</p>
+      </div>
+
+      <!-- RECIBO DE ACTIVACIÓN - Mostrar cuando empresa está pendiente -->
+      <div *ngIf="!loadingBilling && selectedEmpresa?.estado_empresa === 'pendiente'" class="receipt-container">
+        <div class="receipt">
+          <!-- Header del recibo -->
+          <div class="receipt-header">
+            <div class="receipt-logo">
+              <i class="fas fa-building"></i>
+            </div>
+            <div class="receipt-title">
+              <h3>XQ Asis</h3>
+              <p>Recibo de Activación de Empresa</p>
+            </div>
+          </div>
+
+          <!-- Información de la empresa -->
+          <div class="receipt-section">
+            <h4><i class="fas fa-building-user"></i> Datos de la Empresa</h4>
+            <div class="receipt-row">
+              <span class="receipt-label">Nombre:</span>
+              <span class="receipt-value">{{ selectedEmpresa?.nombre_empresa }}</span>
+            </div>
+            <div class="receipt-row" *ngIf="selectedEmpresa?.ruc_empresa">
+              <span class="receipt-label">RUC:</span>
+              <span class="receipt-value">{{ selectedEmpresa?.ruc_empresa }}</span>
+            </div>
+            <div class="receipt-row" *ngIf="selectedEmpresa?.razon_social">
+              <span class="receipt-label">Razón Social:</span>
+              <span class="receipt-value">{{ selectedEmpresa?.razon_social }}</span>
+            </div>
+            <div class="receipt-row" *ngIf="selectedEmpresa?.email_empresa">
+              <span class="receipt-label">Email:</span>
+              <span class="receipt-value">{{ selectedEmpresa?.email_empresa }}</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Fecha Registro:</span>
+              <span class="receipt-value">{{ selectedEmpresa?.fecha_registro | date:'dd/MM/yyyy HH:mm' }}</span>
+            </div>
+          </div>
+
+          <!-- Detalle del pago -->
+          <div class="receipt-section">
+            <h4><i class="fas fa-receipt"></i> Detalle del Pago</h4>
+            <div class="receipt-row">
+              <span class="receipt-label">Concepto:</span>
+              <span class="receipt-value">Activación de Empresa</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Descripción:</span>
+              <span class="receipt-value">Pago único de activación para habilitar la empresa en el sistema.</span>
+            </div>
+            <div class="receipt-row" *ngIf="tieneFacturasPendientes()">
+              <span class="receipt-label">Periodo:</span>
+              <span class="receipt-value">{{ getPeriodoActivacion() }}</span>
+            </div>
+          </div>
+
+          <!-- Total a pagar -->
+          <div class="receipt-total">
+            <div class="total-row">
+              <span class="total-label">Subtotal:</span>
+              <span class="total-value">S/ {{ getMontoActivacion() }}</span>
+            </div>
+            <div class="total-row">
+              <span class="total-label">IGV (0%):</span>
+              <span class="total-value">S/ 0.00</span>
+            </div>
+            <div class="total-row main-total">
+              <span class="total-label">TOTAL A PAGAR:</span>
+              <span class="total-value highlight">S/ {{ getMontoActivacion() }}</span>
+            </div>
+          </div>
+
+          <!-- Información adicional -->
+          <div class="receipt-info">
+            <div class="info-item">
+              <i class="fas fa-info-circle"></i>
+              <span>Este pago es único y habilita su empresa permanentemente.</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-calendar-check"></i>
+              <span>Las sucursales se facturan mensualmente (S/20 c/u).</span>
+            </div>
+          </div>
+
+          <!-- Métodos de pago aceptados -->
+          <div class="payment-methods">
+            <p>Métodos de pago aceptados:</p>
+            <div class="method-icons">
+              <i class="fab fa-cc-visa" title="Visa"></i>
+              <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+              <i class="fab fa-cc-amex" title="American Express"></i>
+              <i class="fas fa-credit-card" title="Tarjeta de débito"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="receipt-actions">
+          <button class="btn btn-lg btn-primary btn-pay" (click)="pagarActivacion()" [disabled]="loadingBilling">
+            <i class="fas fa-credit-card"></i>
+            Pagar S/ {{ getMontoActivacion() }}
+          </button>
+          <button
+            class="btn btn-lg btn-dev btn-simulate"
+            (click)="simularPagoActivacion()"
+            [disabled]="loadingBilling"
+            title="Solo para desarrollo - Simula el pago sin procesamiento real"
+          >
+            <i class="fas fa-flask"></i>
+            Simular Pago (DEV)
+          </button>
+        </div>
+      </div>
+
+      <!-- ESTADO DE FACTURACIÓN - Para empresas ya activas -->
+      <div *ngIf="!loadingBilling && selectedEmpresa?.estado_empresa !== 'pendiente' && billingData" class="billing-data">
+        <!-- Empresa Info -->
+        <div class="empresa-info" *ngIf="selectedEmpresa">
+          <h3>{{ selectedEmpresa.nombre_empresa }}</h3>
+          <p class="text-muted">{{ selectedEmpresa.ruc_empresa || 'Sin RUC' }}</p>
+        </div>
+
+        <!-- Estado Actual -->
+        <div class="billing-section">
+          <div class="status-card" [ngClass]="billingData.estadoActual">
+            <div class="status-icon">
+              <i
+                class="fas"
+                [ngClass]="{
+                  'fa-check-circle': billingData.estadoActual === 'activo',
+                  'fa-lock': billingData.estadoActual === 'bloqueado'
+                }"
+              ></i>
+            </div>
+            <div class="status-content">
+              <h4>Estado Actual</h4>
+              <p class="status-text">
+                {{
+                  billingData.estadoActual === 'activo' ? '✅ Cuenta Activa' : '🚫 Cuenta Bloqueada'
+                }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Facturas Pendientes -->
+        <div class="billing-section" *ngIf="billingData.facturasPendientes.length > 0">
+          <h4>📋 Facturas Pendientes ({{ billingData.facturasPendientes.length }})</h4>
+          <div class="factura-list">
+            <div
+              *ngFor="let factura of billingData.facturasPendientes"
+              class="factura-item pendiente"
+            >
+              <div class="factura-info">
+                <span class="factura-periodo">{{ factura.periodo }}</span>
+                <span class="factura-monto">S/ {{ factura.monto }}</span>
+              </div>
+              <span class="badge badge-warning">Pendiente</span>
+            </div>
+          </div>
+
+          <!-- Botones de Pago -->
+          <div class="payment-actions">
+            <button class="btn btn-lg btn-primary" (click)="pagarActivacion()">
+              <i class="fas fa-credit-card"></i>
+              Pagar S/ {{ billingData.facturasPendientes[0]?.monto }}
+            </button>
+            <button
+              class="btn btn-lg btn-secondary"
+              (click)="simularPagoActivacion()"
+              title="Solo para desarrollo"
+            >
+              <i class="fas fa-flask"></i>
+              Simular Pago (DEV)
+            </button>
+          </div>
+        </div>
+
+        <!-- Facturas Vencidas -->
+        <div class="billing-section" *ngIf="billingData.facturasVencidas.length > 0">
+          <h4>⚠️ Facturas Vencidas ({{ billingData.facturasVencidas.length }})</h4>
+          <div class="factura-list">
+            <div *ngFor="let factura of billingData.facturasVencidas" class="factura-item vencida">
+              <div class="factura-info">
+                <span class="factura-periodo">{{ factura.periodo }}</span>
+                <span class="factura-monto">S/ {{ factura.monto }}</span>
+              </div>
+              <span class="badge badge-danger">Vencida</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Facturas Pagadas -->
+        <div class="billing-section" *ngIf="billingData.facturasPagadas.length > 0">
+          <h4>✅ Facturas Pagadas ({{ billingData.facturasPagadas.length }})</h4>
+          <div class="factura-list collapsed">
+            <div
+              *ngFor="let factura of billingData.facturasPagadas.slice(0, 3)"
+              class="factura-item pagada"
+            >
+              <div class="factura-info">
+                <span class="factura-periodo">{{ factura.periodo }}</span>
+                <span class="factura-monto">S/ {{ factura.monto }}</span>
+              </div>
+              <span class="badge badge-success">Pagada</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sin facturas -->
+        <div
+          class="billing-section"
+          *ngIf="
+            billingData.facturasPendientes.length === 0 &&
+            billingData.facturasVencidas.length === 0 &&
+            billingData.facturasPagadas.length === 0
+          "
+        >
+          <div class="empty-billing">
+            <i class="fas fa-check-circle fa-3x"></i>
+            <p>¡Todo al día! No hay facturas pendientes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="closeBillingModal()">Cerrar</button>
+    </div>
+  </div>
+</div>

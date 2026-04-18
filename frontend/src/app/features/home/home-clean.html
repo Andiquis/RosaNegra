@@ -1,0 +1,242 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-background">
+    <div class="grid-overlay"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
+
+  <div class="hero-container">
+    <div class="hero-badge animate-fade-in">
+      <span class="badge-icon">✨</span>
+      <span class="badge-text">Control de Asistencia Profesional</span>
+    </div>
+
+    <div class="hero-content">
+      <div class="logo-wrapper animate-fade-in-delay-1">
+        <div class="rose-icon-wrapper">
+          <div class="rose-glow"></div>
+          <span class="rose-icon">🌹</span>
+        </div>
+        <h1 class="brand-title">
+          <span class="brand-text">Rosa</span>
+          <span class="brand-text brand-text-accent">Negra</span>
+        </h1>
+      </div>
+
+      <h2 class="hero-title animate-fade-in-delay-2">
+        Revoluciona la gestión de
+        <span class="highlight-text"> asistencia </span>
+        en tu establecimiento
+      </h2>
+
+      <p class="hero-description animate-fade-in-delay-3">
+        Plataforma inteligente diseñada para restobares modernos. Controla la asistencia de tu
+        equipo con precisión, elegancia y tecnología de vanguardia.
+      </p>
+
+      <div class="hero-stats animate-fade-in-delay-4">
+        <div class="stat-item">
+          <div class="stat-number">99.9%</div>
+          <div class="stat-label">Precisión</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Disponibilidad</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-number">+500</div>
+          <div class="stat-label">Clientes</div>
+        </div>
+      </div>
+
+      <div class="hero-actions animate-fade-in-delay-5">
+        <button class="btn btn-primary btn-large" routerLink="/login">
+          <span class="btn-icon">🚀</span>
+          <span class="btn-content">
+            <span class="btn-title">Comenzar Ahora</span>
+            <span class="btn-subtitle">Acceso instantáneo</span>
+          </span>
+          <span class="btn-shine"></span>
+        </button>
+
+        <button class="btn btn-secondary btn-large" (click)="scrollToFeatures()">
+          <span class="btn-icon">📊</span>
+          <span class="btn-content">
+            <span class="btn-title">Ver Características</span>
+            <span class="btn-subtitle">Descubre más</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="hero-trust animate-fade-in-delay-6">
+        <div class="trust-icons">
+          <span class="trust-icon">🔒</span>
+          <span class="trust-icon">⚡</span>
+          <span class="trust-icon">💎</span>
+        </div>
+        <p class="trust-text">Seguro • Rápido • Confiable</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+    <span class="scroll-text">Desliza para explorar</span>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" #featuresSection>
+  <div class="section-header">
+    <h2 class="section-title">¿Por qué elegir Rosa Negra?</h2>
+    <p class="section-subtitle">Una solución completa para la gestión de tu personal</p>
+  </div>
+
+  <div class="features-grid">
+    @for (feature of features; track feature.title) {
+    <div class="feature-card">
+      <div class="feature-icon">{{ feature.icon }}</div>
+      <h3 class="feature-title">{{ feature.title }}</h3>
+      <p class="feature-description">{{ feature.description }}</p>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+  <div class="section-header">
+    <h2 class="section-title" style="color: white">Números que hablan por sí solos</h2>
+  </div>
+
+  <div class="stats-container">
+    @for (stat of stats; track stat.label) {
+    <div class="stat-item">
+      <div class="stat-number">{{ stat.number }}</div>
+      <div class="stat-label">{{ stat.label }}</div>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works-section">
+  <div class="section-header">
+    <h2 class="section-title">¿Cómo funciona?</h2>
+    <p class="section-subtitle">Empieza en minutos, no en días</p>
+  </div>
+
+  <div class="steps-container">
+    @for (step of steps; track step.title; let i = $index) {
+    <div class="step">
+      <div class="step-number">{{ i + 1 }}</div>
+      <div class="step-content">
+        <div class="step-icon">{{ step.icon }}</div>
+        <h3 class="step-title">{{ step.title }}</h3>
+        <p class="step-description">{{ step.description }}</p>
+      </div>
+    </div>
+    }
+  </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="benefits-section">
+  <div class="section-header">
+    <h2 class="section-title">Beneficios para tu negocio</h2>
+  </div>
+
+  <div class="benefits-content">
+    <div class="benefits-text">
+      <h2 class="section-title">Optimiza tu gestión con Rosa Negra</h2>
+      <p class="benefits-description">
+        Nuestra plataforma está diseñada específicamente para el sector de restaurantes y bares,
+        entendiendo tus necesidades únicas.
+      </p>
+
+      <ul class="benefits-list">
+        @for (benefit of benefits; track benefit) {
+        <li>
+          <span class="check-icon">✓</span>
+          <span>{{ benefit }}</span>
+        </li>
+        }
+      </ul>
+
+      <button class="btn btn-cta" routerLink="/login">
+        Comenzar Ahora
+        <span class="arrow">→</span>
+      </button>
+    </div>
+
+    <div class="benefits-visual">
+      <div class="visual-card card-1">
+        <div class="card-icon">📊</div>
+        <div class="card-text">Reportes en Tiempo Real</div>
+      </div>
+      <div class="visual-card card-2">
+        <div class="card-icon">📱</div>
+        <div class="card-text">App Móvil</div>
+      </div>
+      <div class="visual-card card-3">
+        <div class="card-icon">🔔</div>
+        <div class="card-text">Notificaciones</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="cta-content">
+    <h2 class="cta-title">¿Listo para optimizar tu gestión?</h2>
+    <p class="cta-subtitle">Únete a los restobares que confían en Rosa Negra</p>
+    <button class="btn btn-light" routerLink="/login">
+      <span class="btn-icon">🚀</span>
+      Comenzar Gratis
+    </button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3 class="footer-logo">Rosa Negra</h3>
+      <p>Sistema de control de asistencia para restaurantes y bares modernos.</p>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-column">
+        <h4>Producto</h4>
+        <a routerLink="/">Características</a>
+        <a routerLink="/">Precios</a>
+        <a routerLink="/">Casos de uso</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Empresa</h4>
+        <a routerLink="/">Sobre nosotros</a>
+        <a routerLink="/">Blog</a>
+        <a routerLink="/">Contacto</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <a routerLink="/">Términos</a>
+        <a routerLink="/">Privacidad</a>
+        <a routerLink="/">Cookies</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 Rosa Negra. Todos los derechos reservados.</p>
+  </div>
+</footer>

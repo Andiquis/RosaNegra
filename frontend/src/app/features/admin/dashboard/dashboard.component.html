@@ -1,0 +1,429 @@
+<div class="admin-dashboard">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <img
+          src="https://i.pinimg.com/1200x/8c/f5/ab/8cf5ab37d3ed04a5bdceae8aa8d967ea.jpg"
+          alt="XQ Asis Logo"
+        />
+      </div>
+      <h2 class="brand-name">XQ Asis</h2>
+      <span class="role-badge">Administrador</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a
+        (click)="setActiveView('dashboard')"
+        [class.active]="activeView === 'dashboard'"
+        class="nav-item"
+      >
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Dashboard</span>
+      </a>
+      <a
+        (click)="setActiveView('companies')"
+        [class.active]="activeView === 'companies'"
+        class="nav-item"
+      >
+        <i class="fa-solid fa-building-user"></i>
+        <span>Gestión de Empresas</span>
+      </a>
+      <a (click)="setActiveView('users')" [class.active]="activeView === 'users'" class="nav-item">
+        <i class="fa-solid fa-users"></i>
+        <span>Usuarios</span>
+      </a>
+      <a
+        (click)="setActiveView('employees')"
+        [class.active]="activeView === 'employees'"
+        class="nav-item"
+      >
+        <i class="fa-solid fa-user-tie"></i>
+        <span>Empleados</span>
+      </a>
+      <a
+        (click)="setActiveView('reports')"
+        [class.active]="activeView === 'reports'"
+        class="nav-item"
+      >
+        <i class="fa-solid fa-file-alt"></i>
+        <span>Reportes</span>
+      </a>
+      <a
+        (click)="setActiveView('settings')"
+        [class.active]="activeView === 'settings'"
+        class="nav-item"
+      >
+        <i class="fa-solid fa-cog"></i>
+        <span>Configuración</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="avatar">
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <div class="user-info">
+          <p class="user-name">{{ currentUser?.username || 'Admin' }}</p>
+          <p class="user-email">{{ currentUser?.email }}</p>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Cerrar Sesión</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="breadcrumb">
+          <i class="fa-solid fa-home"></i>
+          <span>{{ getBreadcrumb() }}</span>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <div class="search-box">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" placeholder="Buscar..." />
+        </div>
+        <button class="icon-btn">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge">3</span>
+        </button>
+        <button class="icon-btn">
+          <i class="fa-solid fa-envelope"></i>
+          <span class="badge">5</span>
+        </button>
+        <div class="time-display">
+          <i class="fa-solid fa-clock"></i>
+          <span>{{ currentTime }}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Home View -->
+    <div *ngIf="activeView === 'dashboard'">
+      <section class="welcome-section">
+        <div class="welcome-content">
+          <h1 class="page-title">
+            <i class="fa-solid fa-chart-line"></i>
+            Panel de Control
+          </h1>
+          <p class="page-subtitle">
+            Bienvenido de nuevo, <strong>{{ currentUser?.username || 'Administrador' }}</strong>
+          </p>
+        </div>
+        <section class="card panel-card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i class="fa-solid fa-user-shield"></i>
+              Información de Sesión
+            </h2>
+          </div>
+          <div class="card-body">
+            <div class="session-details">
+              <div class="session-item">
+                <span class="label">Usuario:</span>
+                <span class="value">{{ currentUser?.username || 'Admin' }}</span>
+              </div>
+              <div class="session-item">
+                <span class="label">Email:</span>
+                <span class="value">{{ currentUser?.email || 'No disponible' }}</span>
+              </div>
+              <div class="session-item">
+                <span class="label">Access Token:</span>
+                <span class="value token-preview">{{ getAccessTokenPreview() }}</span>
+              </div>
+              <div class="session-item">
+                <span class="label">Refresh Token:</span>
+                <span class="value token-preview">{{ getRefreshTokenPreview() }}</span>
+              </div>
+              <div class="session-item">
+                <span class="label">Hora actual:</span>
+                <span class="value">{{ currentTime }}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="welcome-actions">
+          <div class="action-btn-group">
+            <button class="btn-primary" (click)="setActiveView('companies')">
+              <i class="fa-solid fa-plus"></i>
+              Nueva Empresa
+            </button>
+            <button class="btn-secondary">
+              <i class="fa-solid fa-download"></i>
+              Exportar Datos
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-section">
+        <div class="stat-card blue">
+          <div class="stat-icon">
+            <i class="fa-solid fa-building"></i>
+          </div>
+          <div class="stat-details">
+            <h3 class="stat-value">0</h3>
+            <p class="stat-label">Empresas Registradas</p>
+            <div class="stat-trend positive">
+              <i class="fa-solid fa-arrow-up"></i>
+              <span>0% este mes</span>
+            </div>
+          </div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon">
+            <i class="fa-solid fa-store"></i>
+          </div>
+          <div class="stat-details">
+            <h3 class="stat-value">0</h3>
+            <p class="stat-label">Sucursales Activas</p>
+            <div class="stat-trend positive">
+              <i class="fa-solid fa-arrow-up"></i>
+              <span>0% este mes</span>
+            </div>
+          </div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="stat-details">
+            <h3 class="stat-value">0</h3>
+            <p class="stat-label">Usuarios Totales</p>
+            <div class="stat-trend positive">
+              <i class="fa-solid fa-arrow-up"></i>
+              <span>0% este mes</span>
+            </div>
+          </div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon">
+            <i class="fa-solid fa-chart-bar"></i>
+          </div>
+          <div class="stat-details">
+            <h3 class="stat-value">$0</h3>
+            <p class="stat-label">Ingresos del Mes</p>
+            <div class="stat-trend positive">
+              <i class="fa-solid fa-arrow-up"></i>
+              <span>0% este mes</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="card activity-card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i class="fa-solid fa-clock"></i>
+              Actividad Reciente
+            </h2>
+            <button class="btn-link">Ver todo</button>
+          </div>
+          <div class="card-body">
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-icon blue">
+                  <i class="fa-solid fa-building"></i>
+                </div>
+                <div class="activity-details">
+                  <p class="activity-title">Nueva empresa registrada</p>
+                  <p class="activity-time">Hace 2 horas</p>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon green">
+                  <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <div class="activity-details">
+                  <p class="activity-title">Nuevo usuario registrado</p>
+                  <p class="activity-time">Hace 5 horas</p>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon purple">
+                  <i class="fa-solid fa-store"></i>
+                </div>
+                <div class="activity-details">
+                  <p class="activity-title">Sucursal activada</p>
+                  <p class="activity-time">Hace 1 día</p>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon orange">
+                  <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div class="activity-details">
+                  <p class="activity-title">Reporte generado</p>
+                  <p class="activity-time">Hace 2 días</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card actions-card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i class="fa-solid fa-bolt"></i>
+              Acciones Rápidas
+            </h2>
+          </div>
+          <div class="card-body">
+            <div class="quick-actions-grid">
+              <button class="quick-action-btn" (click)="setActiveView('companies')">
+                <i class="fa-solid fa-building"></i>
+                <span>Nueva Empresa</span>
+              </button>
+              <button class="quick-action-btn" (click)="setActiveView('companies')">
+                <i class="fa-solid fa-store"></i>
+                <span>Nueva Sucursal</span>
+              </button>
+              <button class="quick-action-btn" (click)="setActiveView('users')">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Nuevo Usuario</span>
+              </button>
+              <button class="quick-action-btn" (click)="setActiveView('reports')">
+                <i class="fa-solid fa-file-invoice"></i>
+                <span>Generar Reporte</span>
+              </button>
+              <button class="quick-action-btn">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Enviar Email</span>
+              </button>
+              <button class="quick-action-btn" (click)="setActiveView('settings')">
+                <i class="fa-solid fa-cog"></i>
+                <span>Configurar</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card status-card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i class="fa-solid fa-server"></i>
+              Estado del Sistema
+            </h2>
+          </div>
+          <div class="card-body">
+            <div class="status-list">
+              <div class="status-item">
+                <div class="status-label">
+                  <i class="fa-solid fa-database"></i>
+                  Base de Datos
+                </div>
+                <div class="status-value online">
+                  <i class="fa-solid fa-circle"></i>
+                  En línea
+                </div>
+              </div>
+              <div class="status-item">
+                <div class="status-label">
+                  <i class="fa-solid fa-server"></i>
+                  Servidor API
+                </div>
+                <div class="status-value online">
+                  <i class="fa-solid fa-circle"></i>
+                  En línea
+                </div>
+              </div>
+              <div class="status-item">
+                <div class="status-label">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  Seguridad
+                </div>
+                <div class="status-value online">
+                  <i class="fa-solid fa-circle"></i>
+                  Activa
+                </div>
+              </div>
+              <div class="status-item">
+                <div class="status-label">
+                  <i class="fa-solid fa-envelope"></i>
+                  Servicio de Email
+                </div>
+                <div class="status-value online">
+                  <i class="fa-solid fa-circle"></i>
+                  Operativo
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card session-card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i class="fa-solid fa-user-shield"></i>
+              Información de Sesión
+            </h2>
+          </div>
+          <div class="card-body">
+            <div class="session-details">
+              <div class="session-item">
+                <span class="label">Usuario:</span>
+                <span class="value">{{ currentUser?.username || 'N/A' }}</span>
+              </div>
+              <div class="session-item">
+                <span class="label">Email:</span>
+                <span class="value">{{ currentUser?.email || 'N/A' }}</span>
+              </div>
+              <div class="session-item">
+                <span class="label">Rol:</span>
+                <span class="value badge-role">{{ currentUser?.rol_activo || 'admin' }}</span>
+              </div>
+              <div class="session-item">
+                <span class="label">Estado:</span>
+                <span class="value badge-status">Activo</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Company Management View -->
+    <div *ngIf="activeView === 'companies'">
+      <app-company-management></app-company-management>
+    </div>
+
+    <!-- Employees View -->
+    <div *ngIf="activeView === 'employees'">
+      <app-employee-management></app-employee-management>
+    </div>
+
+    <!-- Users View -->
+    <div *ngIf="activeView === 'users'">
+      <div class="placeholder-view">
+        <i class="fa-solid fa-users fa-4x"></i>
+        <h2>Gestión de Usuarios</h2>
+        <p>Módulo en construcción</p>
+      </div>
+    </div>
+
+    <!-- Reports View -->
+    <div *ngIf="activeView === 'reports'">
+      <div class="placeholder-view">
+        <i class="fa-solid fa-file-alt fa-4x"></i>
+        <h2>Reportes</h2>
+        <p>Módulo en construcción</p>
+      </div>
+    </div>
+
+    <!-- Settings View -->
+    <div *ngIf="activeView === 'settings'">
+      <div class="placeholder-view">
+        <i class="fa-solid fa-cog fa-4x"></i>
+        <h2>Configuración</h2>
+        <p>Módulo en construcción</p>
+      </div>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,217 @@
+<div class="dashboard-container">
+  <!-- Navbar superior -->
+  <nav class="dashboard-navbar">
+    <div class="navbar-content">
+      <div class="navbar-brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-user-clock"></i>
+        </div>
+        <div class="brand-info">
+          <h1 class="brand-title">xQ<span class="brand-accent">Asis</span></h1>
+          <p class="brand-subtitle">Portal de Usuario</p>
+        </div>
+      </div>
+
+      <div class="navbar-actions">
+        <button class="btn-notification">
+          <i class="fa-solid fa-bell"></i>
+          <span class="notification-badge">3</span>
+        </button>
+        <div class="user-menu">
+          <div class="user-avatar">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="user-info">
+            <span class="user-name">{{ userName }}</span>
+            <span class="user-role">Usuario</span>
+          </div>
+          <button class="btn-logout" (click)="logout()">
+            <i class="fa-solid fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main class="dashboard-main">
+    <!-- Hero Section con reloj -->
+    <section class="hero-dashboard">
+      <div class="hero-background">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="greeting-section animate-fade-in">
+          <h2 class="greeting-text">{{ greeting }}, {{ userName }}! 👋</h2>
+          <p class="greeting-subtitle">Bienvenido de vuelta a tu portal de asistencia</p>
+        </div>
+
+        <div class="clock-widget animate-fade-in-delay-1">
+          <div class="clock-display">
+            <div class="time">{{ currentTime | date : 'HH:mm:ss' }}</div>
+            <div class="date">{{ currentTime | date : 'EEEE, d MMMM yyyy' }}</div>
+          </div>
+          <div class="clock-actions">
+            <button class="btn-clock btn-check-in" (click)="checkIn()">
+              <i class="fa-solid fa-arrow-right-to-bracket"></i>
+              <span>Registrar Entrada</span>
+            </button>
+            <button class="btn-clock btn-check-out" (click)="checkOut()">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+              <span>Registrar Salida</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estadísticas rápidas -->
+    <section class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-card stat-primary animate-slide-up">
+          <div class="stat-icon">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value">{{ stats.asistencias }}</div>
+            <div class="stat-label">Asistencias este mes</div>
+          </div>
+          <div class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> +12%</div>
+        </div>
+
+        <div class="stat-card stat-success animate-slide-up delay-1">
+          <div class="stat-icon">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value">{{ stats.horasTrabajadas }}</div>
+            <div class="stat-label">Horas trabajadas</div>
+          </div>
+          <div class="stat-trend positive"><i class="fa-solid fa-arrow-up"></i> +8%</div>
+        </div>
+
+        <div class="stat-card stat-info animate-slide-up delay-2">
+          <div class="stat-icon">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value">{{ stats.puntualidad }}%</div>
+            <div class="stat-label">Puntualidad</div>
+          </div>
+          <div class="stat-trend positive"><i class="fa-solid fa-check"></i> Excelente</div>
+        </div>
+
+        <div class="stat-card stat-warning animate-slide-up delay-3">
+          <div class="stat-icon">
+            <i class="fa-solid fa-calendar-days"></i>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value">{{ stats.diasActivos }}</div>
+            <div class="stat-label">Días activos</div>
+          </div>
+          <div class="stat-trend"><i class="fa-solid fa-fire"></i> En racha</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Últimas asistencias -->
+    <section class="recent-section">
+      <div class="section-header">
+        <h3 class="section-title">
+          <i class="fa-solid fa-history"></i>
+          Últimas Asistencias
+        </h3>
+        <button class="btn-view-all">
+          Ver todas
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="attendance-list">
+        <div
+          *ngFor="let attendance of recentAttendances; let i = index"
+          class="attendance-card"
+          [class.animate-fade-in-up]="true"
+          [style.animation-delay]="i * 100 + 'ms'"
+        >
+          <div class="attendance-date">
+            <div class="date-icon">
+              <i class="fa-solid fa-calendar"></i>
+            </div>
+            <div class="date-info">
+              <div class="date-day">{{ attendance.date | date : 'dd' }}</div>
+              <div class="date-month">{{ attendance.date | date : 'MMM' }}</div>
+            </div>
+          </div>
+
+          <div class="attendance-times">
+            <div class="time-entry">
+              <i class="fa-solid fa-arrow-right-to-bracket"></i>
+              <span>{{ attendance.checkIn }}</span>
+            </div>
+            <div class="time-separator">→</div>
+            <div class="time-exit">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+              <span>{{ attendance.checkOut }}</span>
+            </div>
+          </div>
+
+          <div class="attendance-status" [ngClass]="'status-' + attendance.status">
+            <span class="status-badge">
+              <i
+                [ngClass]="{
+                  'fa-solid fa-check': attendance.status === 'completo',
+                  'fa-solid fa-clock': attendance.status === 'tarde'
+                }"
+              ></i>
+              {{ attendance.status === 'completo' ? 'Completo' : 'Llegada tarde' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Acciones rápidas -->
+    <section class="quick-actions-section">
+      <div class="section-header">
+        <h3 class="section-title">
+          <i class="fa-solid fa-bolt"></i>
+          Acciones Rápidas
+        </h3>
+      </div>
+
+      <div class="quick-actions-grid">
+        <button class="quick-action-card">
+          <div class="action-icon">
+            <i class="fa-solid fa-file-alt"></i>
+          </div>
+          <div class="action-label">Ver Reportes</div>
+        </button>
+
+        <button class="quick-action-card">
+          <div class="action-icon">
+            <i class="fa-solid fa-calendar-alt"></i>
+          </div>
+          <div class="action-label">Mi Calendario</div>
+        </button>
+
+        <button class="quick-action-card">
+          <div class="action-icon">
+            <i class="fa-solid fa-user-cog"></i>
+          </div>
+          <div class="action-label">Configuración</div>
+        </button>
+
+        <button class="quick-action-card">
+          <div class="action-icon">
+            <i class="fa-solid fa-question-circle"></i>
+          </div>
+          <div class="action-label">Ayuda</div>
+        </button>
+      </div>
+    </section>
+  </main>
+</div>
